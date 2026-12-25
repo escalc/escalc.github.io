@@ -72,7 +72,22 @@ function openCompact(){
  const url=new URL(location.href);url.hash="compact";
  const popup=window.open(url.href,"escalc-compact","popup=yes,width="+width+",height="+height+",resizable=yes,scrollbars=yes");
  $("compact-status").textContent=popup?"":(locale()==="ja"?"小窓がブロックされました。ブラウザのポップアップ設定を確認してください。":"Popup blocked. Check browser settings.");
- if(popup){$("about").close();popup.focus()}
+ if(popup){if($("about").open)$("about").close();popup.focus()}
+ else if(!$("about").open)window.alert($("compact-status").textContent);
+}
+function updateCompactButton(){
+ const pc=document.body.classList.contains("desktop-layout"),compact=location.hash==="#compact";
+ const button=$("quick");button.hidden=!pc;
+ button.textContent=locale()==="ja"?(compact?"幅調整":"小窓"):(compact?"Fit width":"Compact");
+ button.title=locale()==="ja"?(compact?"電卓の幅にウィンドウを合わせる":"電卓サイズの小窓で開く"):(compact?"Fit window to calculator width":"Open calculator-sized window");
+ button.setAttribute("aria-label",button.title);
+}
+function fitCompactWidthNow(){
+ const target=compactWidthForHeight(window.innerHeight);
+ if(Math.abs(window.innerWidth-target)<=1)return;
+ const chrome=Math.max(0,window.outerWidth-window.innerWidth);
+ try{window.resizeTo(target+chrome,window.outerHeight)}catch{}
+ setTimeout(()=>{if(Math.abs(window.innerWidth-target)>2)window.alert(locale()==="ja"?"ブラウザがこのウィンドウ幅を制限しています。":"The browser restricts this window width.")},350);
 }
 function fitDesktop(){
  const mobile=navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -87,6 +102,7 @@ function fitDesktop(){
  document.body.style.setProperty("--desktop-width",fit.width+"px");
  document.body.style.setProperty("--desktop-height",fit.height+"px");
  $("compact-controls").hidden=!pc||location.hash==="#compact";
+ updateCompactButton();
 }
 function displayExpression(){
  const expr=$("expression"),line=document.createElement("span");
@@ -176,8 +192,8 @@ const keys=["M","MC","(",")","C","√","DEL","÷","7","8","9","×","4","5","6","
 for(const [id,k] of [["undo","UNDO"],["power","^"],["left","◀"],["right","▶"]])$(id).onclick=()=>press(k);
 $("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",()=>{fitDesktop();render();syncCompactWindow()});desktopPointer.addEventListener?.("change",()=>{fitDesktop();render()});
 document.addEventListener("keydown",e=>{if(mode!=="calculator"||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if($("about").open)return;const r={Enter:"=",Backspace:"DEL",Delete:"C",Escape:"C","*":"×","/":"÷","-":"−","ArrowLeft":"◀","ArrowRight":"▶",",":".",p:"%",z:"UNDO"}[e.key]||e.key;if(keys.includes(r)||["^","%","UNDO","◀","▶"].includes(r)){e.preventDefault();press(r)}});
-function selectMode(m){mode=m;document.body.classList.toggle("calculator-mode",m==="calculator");for(const [id,tab] of [["calculator","calc-tab"],["units","units-tab"],["bike","bike-tab"],["apparel","apparel-tab"],["animals","animals-tab"]]){$(id).hidden=m!==id;$(tab).classList.toggle("active",m===id);$(tab).setAttribute("aria-selected",String(m===id))}$("quick").hidden=m!=="calculator";if(m==="units")renderUnits();else if(m==="bike")renderBike();else if(m==="apparel")renderApparel();else if(m==="animals")renderAnimals();else render()}
-$("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=()=>{try{const v=Dec.from(calc.display);if(v.e<0)throw Error();if(digits(v.n)+v.e>78)throw Error();const i=v.n*pow10(v.e);if(abs(i)>((1n<<256n)-1n))throw Error();radixValue=i.toString()}catch{radixValue=""}group="radix";selectMode("units")};
+function selectMode(m){mode=m;document.body.classList.toggle("calculator-mode",m==="calculator");for(const [id,tab] of [["calculator","calc-tab"],["units","units-tab"],["bike","bike-tab"],["apparel","apparel-tab"],["animals","animals-tab"]]){$(id).hidden=m!==id;$(tab).classList.toggle("active",m===id);$(tab).setAttribute("aria-selected",String(m===id))}updateCompactButton();if(m==="units")renderUnits();else if(m==="bike")renderBike();else if(m==="apparel")renderApparel();else if(m==="animals")renderAnimals();else render()}
+$("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=()=>{if(location.hash==="#compact"&&window.opener)fitCompactWidthNow();else openCompact()};
 function labelGroup(g){return locale()==="ja"?g.title:groupText(g.id,english[g.id]||g.title)}
 function field(label,value,fn,voice=true){const row=document.createElement("label");row.className="unit-row";const input=document.createElement("input");input.type="text";input.inputMode="decimal";input.value=value;input.autocomplete="off";input.addEventListener("input",()=>fn(input));if(voice)input.addEventListener("focus",()=>{if(input.value)speech(spokenQuantity(input.value,label))});const title=document.createElement("span");title.textContent=label;row.append(title,input);$("fields").append(row);return input}
 function fillPhysical(g){const refs=[];const refresh=(source,input)=>{unitSource=source;unitValue=input.value;try{const raw=input.value.trim().replace(",",".");if(!raw||!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?$/.test(raw)||raw.length>80)throw Error();const from=g.units[source];const base=Dec.from(raw).add(Dec.from(from[2]),16).mul(Dec.from(from[1]),16);g.units.forEach((unit,i)=>{if(i!==source)refs[i].value=base.div(Dec.from(unit[1]),16).sub(Dec.from(unit[2]),16).round(10).format(15)})}catch{refs.forEach((r,i)=>{if(i!==source)r.value=""})}};g.units.forEach((u,i)=>refs.push(field(u[0],i===unitSource?unitValue:"",input=>refresh(i,input))));refresh(unitSource,refs[unitSource]);$("unit-note").textContent=locale()==="ja"?g.note:notes[g.id]||""}
@@ -188,7 +204,7 @@ function asciiChar(n){return n<32?asciiNames[n]:n===32?"SPACE":n===127?"DEL":Str
 function fillAscii(){const refs=[];function values(){return [asciiChar(asciiCode),asciiCode.toString(2).padStart(8,"0"),String(asciiCode),asciiCode.toString(16).toUpperCase().padStart(2,"0")]}function refresh(i,x){try{let n;if(i===0){const a=x.value;n=a.length===1?a.charCodeAt(0):a.toUpperCase()==="SPACE"?32:a.toUpperCase()==="DEL"?127:asciiNames.indexOf(a.toUpperCase())}else n=Number(parseRadix(x.value,[0,2,10,16][i]));if(!Number.isInteger(n)||n<0||n>127)throw Error();asciiCode=n;const v=values();refs.forEach((r,j)=>{if(j!==i)r.value=v[j]})}catch{refs.forEach((r,j)=>{if(j!==i)r.value=""})}}["ASCII","BIN","DEC","HEX"].forEach((l,i)=>refs.push(field(l,values()[i],x=>refresh(i,x),false)));$("unit-note").textContent="ASCII 0–127"}
 function renderUnits(){const gsel=$("group");gsel.replaceChildren();for(const [id,title] of [...groups.map(g=>[g.id,labelGroup(g)]),["radix",t()[6]],["ascii",t()[7]],["currency",groupText("currency",tr("通貨","Currency"))]]){const option=document.createElement("option");option.value=id;option.textContent=title;gsel.append(option)}gsel.value=group;$("fields").replaceChildren();if(group==="radix")fillRadix();else if(group==="ascii")fillAscii();else if(group==="currency")fillCurrency();else fillPhysical(groups.find(g=>g.id===group)||groups[0])}
 $("group").onchange=()=>{group=$("group").value;unitSource=0;unitValue="1";renderUnits()};
-function localize(){document.documentElement.lang=lang;$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",locale()==="ja"?"数式：左右スワイプでカーソル移動":"Expression: swipe left or right to move cursor");$("mute").textContent=muted?"🔇":"🔊";$("mute").title=muted?(locale()==="ja"?"読み上げをオン":"Enable speech"):(locale()==="ja"?"読み上げをオフ":"Mute speech");$("mute").setAttribute("aria-label",$("mute").title);$("mute").setAttribute("aria-pressed",String(!muted));$("about-button").setAttribute("aria-label",locale()==="ja"?"EsCalcについて":"About EsCalc");$("about-close").setAttribute("aria-label",locale()==="ja"?"閉じる":"Close");$("compact-open").textContent=locale()==="ja"?"電卓サイズの小窓で開く":"Open calculator-sized window";$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
+function localize(){document.documentElement.lang=lang;updateCompactButton();$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",locale()==="ja"?"数式：左右スワイプでカーソル移動":"Expression: swipe left or right to move cursor");$("mute").textContent=muted?"🔇":"🔊";$("mute").title=muted?(locale()==="ja"?"読み上げをオン":"Enable speech"):(locale()==="ja"?"読み上げをオフ":"Mute speech");$("mute").setAttribute("aria-label",$("mute").title);$("mute").setAttribute("aria-pressed",String(!muted));$("about-button").setAttribute("aria-label",locale()==="ja"?"EsCalcについて":"About EsCalc");$("about-close").setAttribute("aria-label",locale()==="ja"?"閉じる":"Close");$("compact-open").textContent=locale()==="ja"?"電卓サイズの小窓で開く":"Open calculator-sized window";$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
 $("about-button").onclick=()=>{$("compact-status").textContent="";$("about").showModal()};$("compact-open").onclick=openCompact;
 fitDesktop();syncCompactWindow();
 localize();
