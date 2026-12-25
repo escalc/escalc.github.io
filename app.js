@@ -45,6 +45,25 @@ function desktopFitFor(width,height,compact=false){
  const scale=Math.max(.1,Math.min(1,(width-inset)/390,(height-inset)/780));
  return {scale,width:390,height:780};
 }
+let compactResizeTimer=0,compactLastHeight=-1;
+function compactWidthForHeight(height){return Math.round(Math.max(1,Math.min(780,height))/2)}
+function syncCompactWindow(){
+ // A browser-created tab or installed PWA is not under our window-size control.
+ if(location.hash!=="#compact"||!window.opener||!document.body.classList.contains("desktop-layout"))return;
+ const height=window.innerHeight;
+ if(height===compactLastHeight)return;
+ compactLastHeight=height;
+ clearTimeout(compactResizeTimer);
+ compactResizeTimer=setTimeout(()=>{
+  if(location.hash!=="#compact"||!window.opener||document.fullscreenElement)return;
+  if(window.outerWidth>=screen.availWidth-2&&window.outerHeight>=screen.availHeight-2)return;
+  const target=compactWidthForHeight(window.innerHeight);
+  if(Math.abs(window.innerWidth-target)<=1)return;
+  // Attempt only once for each height; the browser may clamp the minimum width.
+  const chrome=Math.max(0,window.outerWidth-window.innerWidth);
+  try{window.resizeTo(target+chrome,window.outerHeight)}catch{}
+ },180);
+}
 function openCompact(){
  // Preserve the existing calculator's aspect ratio and its displayed size.
  const fit=desktopFitFor(window.innerWidth,window.innerHeight,location.hash==="#compact");
@@ -155,7 +174,7 @@ function render(){
 function press(k){const c=calc.key(k);if(c==="result"||k==="C")selectedHistory=null;render();if(c==="result")speech(cue("=")+" "+numeral(calc.display));else if(c==="error")speech(cue("error"));else if(c)speech(cue(c))}
 const keys=["M","MC","(",")","C","√","DEL","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","="];for(const key of keys){const b=document.createElement("button");b.type="button";b.dataset.key=key;b.textContent=key;b.className="key "+(key==="="?"equals":/[+−×÷]/.test(key)?"operator":"M MC ( ) C √ DEL ±".split(" ").includes(key)?"utility":"number");b.onclick=()=>press(key);$("keys").append(b)}
 for(const [id,k] of [["undo","UNDO"],["power","^"],["left","◀"],["right","▶"]])$(id).onclick=()=>press(k);
-$("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",()=>{fitDesktop();render()});desktopPointer.addEventListener?.("change",()=>{fitDesktop();render()});
+$("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",()=>{fitDesktop();render();syncCompactWindow()});desktopPointer.addEventListener?.("change",()=>{fitDesktop();render()});
 document.addEventListener("keydown",e=>{if(mode!=="calculator"||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if($("about").open)return;const r={Enter:"=",Backspace:"DEL",Delete:"C",Escape:"C","*":"×","/":"÷","-":"−","ArrowLeft":"◀","ArrowRight":"▶",",":".",p:"%",z:"UNDO"}[e.key]||e.key;if(keys.includes(r)||["^","%","UNDO","◀","▶"].includes(r)){e.preventDefault();press(r)}});
 function selectMode(m){mode=m;document.body.classList.toggle("calculator-mode",m==="calculator");for(const [id,tab] of [["calculator","calc-tab"],["units","units-tab"],["bike","bike-tab"],["apparel","apparel-tab"],["animals","animals-tab"]]){$(id).hidden=m!==id;$(tab).classList.toggle("active",m===id);$(tab).setAttribute("aria-selected",String(m===id))}$("quick").hidden=m!=="calculator";if(m==="units")renderUnits();else if(m==="bike")renderBike();else if(m==="apparel")renderApparel();else if(m==="animals")renderAnimals();else render()}
 $("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=()=>{try{const v=Dec.from(calc.display);if(v.e<0)throw Error();if(digits(v.n)+v.e>78)throw Error();const i=v.n*pow10(v.e);if(abs(i)>((1n<<256n)-1n))throw Error();radixValue=i.toString()}catch{radixValue=""}group="radix";selectMode("units")};
@@ -171,5 +190,5 @@ function renderUnits(){const gsel=$("group");gsel.replaceChildren();for(const [i
 $("group").onchange=()=>{group=$("group").value;unitSource=0;unitValue="1";renderUnits()};
 function localize(){document.documentElement.lang=lang;$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",locale()==="ja"?"数式：左右スワイプでカーソル移動":"Expression: swipe left or right to move cursor");$("mute").textContent=muted?"🔇":"🔊";$("mute").title=muted?(locale()==="ja"?"読み上げをオン":"Enable speech"):(locale()==="ja"?"読み上げをオフ":"Mute speech");$("mute").setAttribute("aria-label",$("mute").title);$("mute").setAttribute("aria-pressed",String(!muted));$("about-button").setAttribute("aria-label",locale()==="ja"?"EsCalcについて":"About EsCalc");$("about-close").setAttribute("aria-label",locale()==="ja"?"閉じる":"Close");$("compact-open").textContent=locale()==="ja"?"電卓サイズの小窓で開く":"Open calculator-sized window";$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
 $("about-button").onclick=()=>{$("compact-status").textContent="";$("about").showModal()};$("compact-open").onclick=openCompact;
-fitDesktop();
+fitDesktop();syncCompactWindow();
 localize();

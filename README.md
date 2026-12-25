@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.11
+
+When a script-opened compact window changes height, request a matching outer width after a short debounce so the calculator preserves its original 1:2 aspect ratio without widening. Chrome or another browser may clamp or reject the request. Ordinary tabs and independently opened installed app windows are not resized.
+
 ## v0.2.10
 
 Restore the 390 × 780 phone aspect ratio at every desktop width. The compact popup requests exactly the calculator's current displayed dimensions, with no exterior layout margin; browser minimum window sizes and chrome remain outside the application's control. The existing browser or installed PWA window is not forcibly resized.
