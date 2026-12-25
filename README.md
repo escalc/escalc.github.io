@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.17
+
+Match Android keypad speech: each digit reads the full current numeric entry rather than the individual key. Rapid presses interrupt earlier utterances, leaving the completed number as the last utterance. Memory recall reads both its cue and value. Other screens are unchanged.
+
 ## v0.2.16
 
 Seven UI language choices in their own scripts: Japanese, English, German, French, Spanish, Korean and Traditional Chinese. On first launch, use the browser’s first supported preferred language; otherwise English. Retain a manual choice and migrate old supported regional variants. Localize the motorcycle, clothing, currency, unit notes, compact-window controls and update status for all seven languages. The browser translation opt-out remains in place.

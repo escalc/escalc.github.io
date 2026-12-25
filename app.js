@@ -213,7 +213,18 @@ function render(){
  const memory=$("memory");memory.hidden=calc.memory===null;$("calculator").style.setProperty("--memory-space",calc.memory===null?"0px":"20px");memory.textContent=calc.memory===null?"":"M  "+fmt(calc.memory);
  renderTools();renderHistory();
 }
-function press(k){const c=calc.key(k);if(c==="result"||k==="C")selectedHistory=null;render();if(c==="result")speech(cue("=")+" "+numeral(calc.display));else if(c==="error")speech(cue("error"));else if(c)speech(cue(c))}
+function press(k){
+ const c=calc.key(k);
+ if(c==="result"||k==="C")selectedHistory=null;
+ render();
+ // Match Android: interrupt the previous utterance and read the full current
+ // number on each digit. The final key therefore speaks the completed number.
+ if(c==="result")speech(cue("=")+" "+numeral(calc.display));
+ else if(c==="error")speech(cue("error"));
+ else if(/^\d$/.test(k))speech(numeral(calc.display));
+ else if(c==="recall")speech(cue(c)+" "+numeral(calc.display));
+ else if(c)speech(cue(c))
+}
 const keys=["M","MC","(",")","C","√","DEL","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","="];for(const key of keys){const b=document.createElement("button");b.type="button";b.dataset.key=key;b.textContent=key;b.className="key "+(key==="="?"equals":/[+−×÷]/.test(key)?"operator":"M MC ( ) C √ DEL ±".split(" ").includes(key)?"utility":"number");b.onclick=()=>press(key);$("keys").append(b)}
 for(const [id,k] of [["undo","UNDO"],["power","^"],["left","◀"],["right","▶"]])$(id).onclick=()=>press(k);
 $("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",()=>{fitDesktop();render();syncCompactWindow()});desktopPointer.addEventListener?.("change",()=>{fitDesktop();render()});
