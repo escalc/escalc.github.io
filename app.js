@@ -77,18 +77,11 @@ function openCompact(){
  else if(!$("about").open)window.alert($("compact-status").textContent);
 }
 function updateCompactButton(){
- const pc=document.body.classList.contains("desktop-layout"),compact=isCompactWindow();
- const button=$("quick");button.hidden=!pc;
- button.textContent=locale()==="ja"?(compact?"幅調整":"小窓"):(compact?"Fit width":"Compact");
- button.title=locale()==="ja"?(compact?"電卓の幅にウィンドウを合わせる":"電卓サイズの小窓で開く"):(compact?"Fit window to calculator width":"Open calculator-sized window");
+ const pc=document.body.classList.contains("desktop-layout");
+ const button=$("quick");button.hidden=!pc||isCompactWindow();
+ button.textContent=locale()==="ja"?"小窓":"Compact";
+ button.title=locale()==="ja"?"電卓サイズの小窓で開く":"Open calculator-sized window";
  button.setAttribute("aria-label",button.title);
-}
-function fitCompactWidthNow(){
- const target=compactWidthForHeight(window.innerHeight);
- if(Math.abs(window.innerWidth-target)<=1){const button=$("quick");button.textContent=locale()==="ja"?"調整済":"Fitted";setTimeout(updateCompactButton,1000);return}
- const chrome=Math.max(0,window.outerWidth-window.innerWidth);
- try{window.resizeTo(target+chrome,window.outerHeight)}catch{}
- setTimeout(()=>{if(Math.abs(window.innerWidth-target)>2)window.alert(locale()==="ja"?"ブラウザがこのウィンドウ幅を制限しています。":"The browser restricts this window width.");else{$("quick").textContent=locale()==="ja"?"調整済":"Fitted";setTimeout(updateCompactButton,1000)}},350);
 }
 function fitDesktop(){
  const mobile=navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -195,7 +188,7 @@ for(const [id,k] of [["undo","UNDO"],["power","^"],["left","◀"],["right","▶"
 $("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",()=>{fitDesktop();render();syncCompactWindow()});desktopPointer.addEventListener?.("change",()=>{fitDesktop();render()});
 document.addEventListener("keydown",e=>{if(mode!=="calculator"||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if($("about").open)return;const r={Enter:"=",Backspace:"DEL",Delete:"C",Escape:"C","*":"×","/":"÷","-":"−","ArrowLeft":"◀","ArrowRight":"▶",",":".",p:"%",z:"UNDO"}[e.key]||e.key;if(keys.includes(r)||["^","%","UNDO","◀","▶"].includes(r)){e.preventDefault();press(r)}});
 function selectMode(m){mode=m;document.body.classList.toggle("calculator-mode",m==="calculator");for(const [id,tab] of [["calculator","calc-tab"],["units","units-tab"],["bike","bike-tab"],["apparel","apparel-tab"],["animals","animals-tab"]]){$(id).hidden=m!==id;$(tab).classList.toggle("active",m===id);$(tab).setAttribute("aria-selected",String(m===id))}updateCompactButton();if(m==="units")renderUnits();else if(m==="bike")renderBike();else if(m==="apparel")renderApparel();else if(m==="animals")renderAnimals();else render()}
-$("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=()=>{if(isCompactWindow())fitCompactWidthNow();else openCompact()};
+$("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=openCompact;
 function labelGroup(g){return locale()==="ja"?g.title:groupText(g.id,english[g.id]||g.title)}
 function field(label,value,fn,voice=true){const row=document.createElement("label");row.className="unit-row";const input=document.createElement("input");input.type="text";input.inputMode="decimal";input.value=value;input.autocomplete="off";input.addEventListener("input",()=>fn(input));if(voice)input.addEventListener("focus",()=>{if(input.value)speech(spokenQuantity(input.value,label))});const title=document.createElement("span");title.textContent=label;row.append(title,input);$("fields").append(row);return input}
 function fillPhysical(g){const refs=[];const refresh=(source,input)=>{unitSource=source;unitValue=input.value;try{const raw=input.value.trim().replace(",",".");if(!raw||!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?$/.test(raw)||raw.length>80)throw Error();const from=g.units[source];const base=Dec.from(raw).add(Dec.from(from[2]),16).mul(Dec.from(from[1]),16);g.units.forEach((unit,i)=>{if(i!==source)refs[i].value=base.div(Dec.from(unit[1]),16).sub(Dec.from(unit[2]),16).round(10).format(15)})}catch{refs.forEach((r,i)=>{if(i!==source)r.value=""})}};g.units.forEach((u,i)=>refs.push(field(u[0],i===unitSource?unitValue:"",input=>refresh(i,input))));refresh(unitSource,refs[unitSource]);$("unit-note").textContent=locale()==="ja"?g.note:notes[g.id]||""}

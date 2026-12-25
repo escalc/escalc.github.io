@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.14
+
+Hide the Compact button inside the compact window, removing the manual width-fit action and its browser restriction alert. Retain automatic width adjustment when the user changes window height, subject to browser limits.
+
 ## v0.2.13
 
 Only a real script-opened popup shows Fit width. Installed standalone PWA windows and regular tabs with a stale compact URL return to the normal Compact button. Direct width-fit clicks show success or the existing browser-restriction notice rather than doing nothing silently.
