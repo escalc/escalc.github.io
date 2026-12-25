@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id), calc=new Calc();
-const langs=[["ja-JP","日本語"],["en-US","English"],["de-DE","Deutsch"],["fr-FR","Français"],["es-ES","Español"],["ko-KR","한국어"],["zh-TW","中文（繁體）"]];
+const langs=[["ja-JP","日本語"],["en-US","English"],["de-DE","Deutsch"],["fr-FR","Français"],["es-PE","Español"],["pt-BR","Português"],["ko-KR","한국어"],["zh-TW","中文（繁體）"]];
 const terms={
  ja:["たす","ひく","かける","わる","わ","パーセント","てん","クリア","マイナス","ひとつ消去","の べきじょう","ルート","かっこ ひらく","かっこ とじる","エラー","メモリーに記憶","メモリー呼び出し","メモリー消去"],
  en:["plus","minus","times","divided by","equals","percent","point","clear","negative","delete","to the power of","square root","open parenthesis","close parenthesis","error","memory stored","memory recalled","memory cleared"],
@@ -19,17 +19,80 @@ const notes={length:"Japanese shaku and sun use the kanejaku standard.",volume:"
 function supportedLanguage(value){const base=String(value||"").toLowerCase().split(/[-_]/)[0];return langs.find(([id])=>id.split("-")[0]===base)?.[0]||null}
 function initialLanguage(saved,browserLanguages){return supportedLanguage(saved)||browserLanguages.map(supportedLanguage).find(Boolean)||"en-US"}
 let lang=initialLanguage(localStorage.getItem("escalc-lang"),[...(navigator.languages||[]),navigator.language]);
-if(!langs.some(x=>x[0]===lang))lang="ja-JP";
+if(!langs.some(x=>x[0]===lang))lang="en-US";
 let muted=localStorage.getItem("escalc-muted")==="1",retro=localStorage.getItem("escalc-retro")!=="0",mode="calculator",group="length",radixValue="0",unitSource=0,unitValue="1",asciiCode=65;
 const locale=()=>lang.split("-")[0], t=()=>texts[locale()]||texts.en, words=()=>terms[locale()]||terms.en;
 const keyNames=["+","−","×","÷","=","%","." ,"C","±","DEL","^","√","(",")","error","store","recall","MC"];
 function cue(k){const i=keyNames.indexOf(k);return i<0?k:words()[i]}
-function speech(text){if(muted||!text)return;if(!("speechSynthesis" in window)){ $("voice-status").textContent=t()[4];return}const synth=window.speechSynthesis,voices=synth.getVoices(),v=voices.find(x=>x.lang.replace("_","-").toLowerCase()===lang.toLowerCase())||voices.find(x=>x.lang.split(/[-_]/)[0]===locale());if(voices.length&&!v){$("voice-status").textContent=t()[4];return}const u=new SpeechSynthesisUtterance(text);u.lang=lang;if(v)u.voice=v;u.rate=1;u.onerror=e=>{if(!["interrupted","canceled"].includes(e.error))$("voice-status").textContent=t()[4]};synth.cancel();synth.speak(u);$("voice-status").textContent=""}
+const regionalVoiceTags={
+ es:["es-PE","es-BO","es-EC","es-CO","es-CL","es-AR","es-419","es-MX","es-PY","es-UY","es-VE","es-ES","es-US"],
+ pt:["pt-BR","pt-PT"],en:["en-US","en-GB","en-AU","en-CA","en-IE"],fr:["fr-FR","fr-CA","fr-BE","fr-CH"],de:["de-DE","de-AT","de-CH"],ja:["ja-JP"],ko:["ko-KR"],zh:["zh-TW","zh-CN","zh-HK"]
+};
+function normalizeVoiceTag(tag){return String(tag||"").replaceAll("_","-").toLowerCase()}
+function voiceId(voice){return JSON.stringify([normalizeVoiceTag(voice.lang),voice.voiceURI||"",voice.name||""])}
+let voicePrefs={};
+try{const saved=JSON.parse(localStorage.getItem("escalc-voice-prefs-v1")||"{}");if(saved&&typeof saved==="object"&&!Array.isArray(saved))voicePrefs=saved}catch{}
+function chosenVoiceId(){return typeof voicePrefs[locale()]==="string"?voicePrefs[locale()]:"auto"}
+function matchingVoices(all){const base=locale();return [...new Map(all.filter(v=>normalizeVoiceTag(v.lang).split("-")[0]===base).map(v=>[voiceId(v),v])).values()]}
+function autoVoice(all,preferred,language,priority){
+ const normalized=tag=>normalizeVoiceTag(tag);
+ const same=all.filter(v=>normalized(v.lang).split("-")[0]===language);
+ const exact=[...preferred.filter(p=>normalized(p).split("-")[0]===language),...priority];
+ for(const tag of exact){const matched=same.filter(v=>normalized(v.lang)===normalized(tag));if(matched.length)return matched.find(v=>v.default)||matched[0]}
+ return same.find(v=>v.default)||same[0]||null;
+}
+function getActualVoice(all){
+ const choices=matchingVoices(all),selected=chosenVoiceId();
+ if(selected!=="auto")return choices.find(v=>voiceId(v)===selected)||null;
+ return autoVoice(choices,[...(navigator.languages||[]),navigator.language],locale(),regionalVoiceTags[locale()]||[lang]);
+}
+function voiceRegionName(tag){
+ try{const reg=new Intl.Locale(tag).region;return reg?new Intl.DisplayNames([lang],{type:"region"}).of(reg):tag}catch{return tag}
+}
+function voiceLabel(v){return voiceRegionName(v.lang)+" ("+v.lang+") — "+v.name}
+function refreshVoiceSettings(){
+ const select=$("voice-choice"),dialog=$("voice-dialog"),all=window.speechSynthesis?.getVoices()||[],list=matchingVoices(all),pref=chosenVoiceId();
+ select.replaceChildren();
+ const add=(value,label,disabled=false)=>{const o=document.createElement("option");o.value=value;o.textContent=label;o.disabled=disabled;select.append(o)};
+ add("auto",tr("自動","Automatic"));
+ const priorities=regionalVoiceTags[locale()]||[lang];
+ const tags=[...new Set([...priorities,...list.map(v=>v.lang)].map(normalizeVoiceTag))];
+ for(const tag of tags){
+  const voices=list.filter(v=>normalizeVoiceTag(v.lang)===tag);
+  if(voices.length)for(const v of voices)add(voiceId(v),voiceLabel(v));
+  else add("unavailable:"+tag,voiceRegionName(tag)+" ("+tag+") — "+tr("利用不可","Unavailable"),true);
+ }
+ if(pref!=="auto"&&!list.some(v=>voiceId(v)===pref)){let name="";try{name=JSON.parse(pref)[2]||""}catch{}add(pref,(name?name+" — ":"")+tr("選択した音声は利用できません","Selected voice unavailable"),true)}
+ select.value=pref;
+ const actual=getActualVoice(all);
+ $("voice-current").textContent=actual?tr("実際の音声","Actual voice")+": "+voiceLabel(actual):pref!=="auto"?tr("選択した音声は利用できません","Selected voice unavailable"):tr("対応する音声がありません","No matching voice available");
+ $("voice-test").disabled=!actual;
+ $("voice-title").textContent=tr("音声","Voice");
+ $("voice-settings").textContent=tr("音声","Voice");
+ $("voice-region-label").textContent=tr("音声地域","Voice region");
+ $("voice-test").textContent=tr("試聴","Test voice");
+ $("voice-hint").textContent=tr("このブラウザが報告する音声だけを選択できます。","Only voices reported by this browser can be selected.");
+ $("voice-close").setAttribute("aria-label",tr("閉じる","Close"));
+}
+function speech(text,preview=false){
+ if((muted&&!preview)||!text)return;
+ if(!("speechSynthesis" in window)){ $("voice-status").textContent=t()[4];return}
+ const synth=window.speechSynthesis,voices=synth.getVoices(),v=getActualVoice(voices);
+ if(!v&&(voices.length||chosenVoiceId()!=="auto")){$("voice-status").textContent=t()[4];return}
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=1;
+ u.onerror=e=>{if(!["interrupted","canceled"].includes(e.error))$("voice-status").textContent=t()[4]};
+ synth.cancel();synth.speak(u);$("voice-status").textContent=""
+}
 function numeral(s){if(s==="Error")return cue("error");if(s.includes("E")){return s.replace("E"," "+cue("×")+" 10 "+cue("^")+" ")}const bits=s.split(".");return (bits[0]||"0")+(bits.length>1?" "+cue(".")+" "+bits[1].split("").join(" "):"")}
 function fmt(s){if(s==="Error")return cue("error");return s.replaceAll(".",new Intl.NumberFormat(lang).formatToParts(1.2).find(p=>p.type==="decimal")?.value||".")}
 function readHistory(item){const tokens=item.expression.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?|[+−×÷^√()\-]/g)||[];speech(tokens.map(x=>x==="-"?cue("±"):keyNames.includes(x)?cue(x):numeral(x)).join(" ")+" "+cue("=")+" "+numeral(item.result))}
 for(const [id,label] of langs){const o=document.createElement("option");o.value=id;o.lang=id;o.translate=false;o.textContent=label;$("lang").append(o)}$("lang").value=lang;
 $("lang").onchange=()=>{lang=$("lang").value;localStorage.setItem("escalc-lang",lang);localize();speech($("lang").selectedOptions[0].textContent)};
+$("voice-settings").onclick=()=>{refreshVoiceSettings();$("voice-dialog").showModal()};
+$("voice-choice").onchange=()=>{const choice=$("voice-choice").value;if(choice!=="auto"&&!matchingVoices(window.speechSynthesis?.getVoices()||[]).some(v=>voiceId(v)===choice))return;voicePrefs[locale()]=choice;try{localStorage.setItem("escalc-voice-prefs-v1",JSON.stringify(voicePrefs))}catch{}refreshVoiceSettings()};
+$("voice-test").onclick=()=>speech(numeral("1234.56"),true);
+window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoiceSettings);
 $("mute").onclick=()=>{muted=!muted;localStorage.setItem("escalc-muted",muted?"1":"0");if(muted&&window.speechSynthesis)speechSynthesis.cancel();localize()};
 $("style").onclick=()=>{retro=!retro;localStorage.setItem("escalc-retro",retro?"1":"0");render();speech({ja:"かたつむり",fr:"escargot",de:"Schnecke",es:"caracol",it:"lumaca",pt:"caracol",ko:"달팽이",zh:"蝸牛",hi:"घोंघा"}[locale()]||"snail")};
 
@@ -69,14 +132,14 @@ function syncCompactWindow(){
  },180);
 }
 function getWindowState(){
- return {calc:{...calc.snapshot(),history:calc.history,undo:calc.undo},lang,muted,retro,mode,group,radixValue,unitSource,unitValue,asciiCode};
+ return {calc:{...calc.snapshot(),history:calc.history,undo:calc.undo},lang,muted,retro,mode,group,radixValue,unitSource,unitValue,asciiCode,voicePrefs};
 }
 function applyWindowState(state){
  if(!state||!state.calc)return false;
  const s=JSON.parse(JSON.stringify(state));
  Object.assign(calc,s.calc);
  if(langs.some(([id])=>id===s.lang)){lang=s.lang;$("lang").value=lang;}
- muted=!!s.muted;retro=!!s.retro;
+ muted=!!s.muted;retro=!!s.retro;if(s.voicePrefs&&typeof s.voicePrefs==="object")voicePrefs=s.voicePrefs;
  group=s.group;radixValue=s.radixValue;unitSource=s.unitSource;unitValue=s.unitValue;asciiCode=s.asciiCode;
  selectedHistory=null;historySignature="";
  selectMode(["calculator","units","bike","apparel","animals"].includes(s.mode)?s.mode:"calculator");
@@ -228,7 +291,7 @@ function press(k){
 const keys=["M","MC","(",")","C","√","DEL","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","="];for(const key of keys){const b=document.createElement("button");b.type="button";b.dataset.key=key;b.textContent=key;b.className="key "+(key==="="?"equals":/[+−×÷]/.test(key)?"operator":"M MC ( ) C √ DEL ±".split(" ").includes(key)?"utility":"number");b.onclick=()=>press(key);$("keys").append(b)}
 for(const [id,k] of [["undo","UNDO"],["power","^"],["left","◀"],["right","▶"]])$(id).onclick=()=>press(k);
 $("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",()=>{fitDesktop();render();syncCompactWindow()});desktopPointer.addEventListener?.("change",()=>{fitDesktop();render()});
-document.addEventListener("keydown",e=>{if(mode!=="calculator"||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if($("about").open)return;const r={Enter:"=",Backspace:"DEL",Delete:"C",Escape:"C","*":"×","/":"÷","-":"−","ArrowLeft":"◀","ArrowRight":"▶",",":".",p:"%",z:"UNDO"}[e.key]||e.key;if(keys.includes(r)||["^","%","UNDO","◀","▶"].includes(r)){e.preventDefault();press(r)}});
+document.addEventListener("keydown",e=>{if(mode!=="calculator"||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if($("about").open||$("voice-dialog").open)return;const r={Enter:"=",Backspace:"DEL",Delete:"C",Escape:"C","*":"×","/":"÷","-":"−","ArrowLeft":"◀","ArrowRight":"▶",",":".",p:"%",z:"UNDO"}[e.key]||e.key;if(keys.includes(r)||["^","%","UNDO","◀","▶"].includes(r)){e.preventDefault();press(r)}});
 function selectMode(m){mode=m;document.body.classList.toggle("calculator-mode",m==="calculator");for(const [id,tab] of [["calculator","calc-tab"],["units","units-tab"],["bike","bike-tab"],["apparel","apparel-tab"],["animals","animals-tab"]]){$(id).hidden=m!==id;$(tab).classList.toggle("active",m===id);$(tab).setAttribute("aria-selected",String(m===id))}updateCompactButton();if(m==="units")renderUnits();else if(m==="bike")renderBike();else if(m==="apparel")renderApparel();else if(m==="animals")renderAnimals();else render()}
 $("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=()=>isCompactMode()?returnToNormal():openCompact();
 function labelGroup(g){return locale()==="ja"?g.title:groupText(g.id,english[g.id]||g.title)}
@@ -241,7 +304,7 @@ function asciiChar(n){return n<32?asciiNames[n]:n===32?"SPACE":n===127?"DEL":Str
 function fillAscii(){const refs=[];function values(){return [asciiChar(asciiCode),asciiCode.toString(2).padStart(8,"0"),String(asciiCode),asciiCode.toString(16).toUpperCase().padStart(2,"0")]}function refresh(i,x){try{let n;if(i===0){const a=x.value;n=a.length===1?a.charCodeAt(0):a.toUpperCase()==="SPACE"?32:a.toUpperCase()==="DEL"?127:asciiNames.indexOf(a.toUpperCase())}else n=Number(parseRadix(x.value,[0,2,10,16][i]));if(!Number.isInteger(n)||n<0||n>127)throw Error();asciiCode=n;const v=values();refs.forEach((r,j)=>{if(j!==i)r.value=v[j]})}catch{refs.forEach((r,j)=>{if(j!==i)r.value=""})}}["ASCII","BIN","DEC","HEX"].forEach((l,i)=>refs.push(field(l,values()[i],x=>refresh(i,x),false)));$("unit-note").textContent="ASCII 0–127"}
 function renderUnits(){const gsel=$("group");gsel.replaceChildren();for(const [id,title] of [...groups.map(g=>[g.id,labelGroup(g)]),["radix",t()[6]],["ascii",t()[7]],["currency",groupText("currency",tr("通貨","Currency"))]]){const option=document.createElement("option");option.value=id;option.textContent=title;gsel.append(option)}gsel.value=group;$("fields").replaceChildren();if(group==="radix")fillRadix();else if(group==="ascii")fillAscii();else if(group==="currency")fillCurrency();else fillPhysical(groups.find(g=>g.id===group)||groups[0])}
 $("group").onchange=()=>{group=$("group").value;unitSource=0;unitValue="1";renderUnits()};
-function localize(){document.documentElement.lang=lang;updateCompactButton();$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",tr("数式：左右スワイプでカーソル移動","Expression: swipe left or right to move cursor"));$("mute").textContent=muted?"🔇":"🔊";$("mute").title=muted?(tr("読み上げをオン","Enable speech")):(tr("読み上げをオフ","Mute speech"));$("mute").setAttribute("aria-label",$("mute").title);$("mute").setAttribute("aria-pressed",String(!muted));$("about-button").setAttribute("aria-label",tr("EsCalcについて","About EsCalc"));$("about-close").setAttribute("aria-label",tr("閉じる","Close"));$("compact-open").textContent=tr("電卓サイズの小窓で開く","Open calculator-sized window");$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
+function localize(){document.documentElement.lang=lang;updateCompactButton();refreshVoiceSettings();$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",tr("数式：左右スワイプでカーソル移動","Expression: swipe left or right to move cursor"));$("mute").textContent=muted?"🔇":"🔊";$("mute").title=muted?(tr("読み上げをオン","Enable speech")):(tr("読み上げをオフ","Mute speech"));$("mute").setAttribute("aria-label",$("mute").title);$("mute").setAttribute("aria-pressed",String(!muted));$("about-button").setAttribute("aria-label",tr("EsCalcについて","About EsCalc"));$("about-close").setAttribute("aria-label",tr("閉じる","Close"));$("compact-open").textContent=tr("電卓サイズの小窓で開く","Open calculator-sized window");$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
 $("about-button").onclick=()=>{$("compact-status").textContent="";$("about").showModal()};$("compact-open").onclick=openCompact;
 fitDesktop();syncCompactWindow();
 localize();
