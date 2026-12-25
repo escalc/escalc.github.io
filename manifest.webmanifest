@@ -10,16 +10,22 @@
   "theme_color": "#d5d9dd",
   "icons": [
     {
-      "src": "./icon-web-bottom-192.png",
+      "src": "./escalc-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-web-bottom-512.png",
+      "src": "./escalc-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./escalc-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

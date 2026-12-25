@@ -25,3 +25,6 @@ Updated web launcher icons (192 and 512 px PNG) with a large WEB label; installe
 
 ## v0.2.6
 Launcher icon WEB label moved below the calculator keys.
+
+## v0.2.7
+Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
