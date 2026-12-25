@@ -1,0 +1,25 @@
+{
+  "name": "EsCalc — Multilingual speaking calculator",
+  "short_name": "EsCalc",
+  "description": "Multilingual voice calculator and unit converter.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d5d9dd",
+  "theme_color": "#d5d9dd",
+  "icons": [
+    {
+      "src": "./icon.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
