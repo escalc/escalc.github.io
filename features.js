@@ -8,6 +8,7 @@ const langOrder=["ja","en","de","fr","es","it","pt","hi","ko","zh"];
 const tabTranslations={ja:["バイク","服","動物"],en:["Bike","Clothes","Animals"],de:["Motorrad","Kleidung","Tiere"],fr:["Moto","Vêtements","Animaux"],es:["Moto","Ropa","Animales"],it:["Moto","Abiti","Animali"],pt:["Moto","Roupas","Animais"],hi:["बाइक","कपड़े","जानवर"],ko:["바이크","의류","동물"],zh:["機車","服裝","動物"]};
 // Seven UI languages. English phrases are stable lookup keys.
 const uiTranslations={
+ "Language":["Sprache","Langue","Idioma","언어","語言","Idioma"],
  "Currency": [
   "Währung",
   "Devise",
