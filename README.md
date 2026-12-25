@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.21
+
+Keep the Voice shortcut immediately to the right of the language selection, so users can change the current language’s regional voice directly as well as by reselecting their language.
+
 ## v0.2.20
 
 Replace the native language dropdown interaction with an accessible app-controlled language list, so selecting the current language again opens voice settings without switching languages first. Keep the original Voice button during the trial. Browser language defaults and native labels are unchanged.
