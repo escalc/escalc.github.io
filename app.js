@@ -13,7 +13,7 @@ const terms={
  ko:["더하기","빼기","곱하기","나누기","은","퍼센트","점","지우기","마이너스","삭제","의 거듭제곱","제곱근","괄호 열기","괄호 닫기","오류","메모리 저장","메모리 불러오기","메모리 지우기"],
  zh:["加","減","乘","除以","等於","百分比","點","清除","負","刪除","的次方","平方根","左括號","右括號","錯誤","記憶儲存","讀取記憶","清除記憶"]
 };
-const texts={ja:["電卓","単位","履歴（タップ：読む／✎：編集）","読み上げ","音声が利用できません","入力した値を基準に全単位を更新","進数","ASCII","電卓へ戻す"],en:["Calculator","Units","History (tap: speak / ✎: edit)","Speech","Voice unavailable","Edit any value to update all units","Bases","ASCII","Send to calculator"],de:["Rechner","Einheiten","Verlauf (tippen: vorlesen / ✎: bearbeiten)","Sprache","Sprachausgabe nicht verfügbar","Alle Einheiten werden aktualisiert","Zahlensysteme","ASCII","Zum Rechner"],fr:["Calculatrice","Unités","Historique (lire / ✎ modifier)","Voix","Voix indisponible","Modifier une valeur pour convertir","Bases","ASCII","Vers la calculatrice"],es:["Calculadora","Unidades","Historial (leer / ✎ editar)","Voz","Voz no disponible","Editar cualquier valor","Bases","ASCII","A la calculadora"],it:["Calcolatrice","Unità","Cronologia (leggi / ✎ modifica)","Voce","Voce non disponibile","Modifica un valore","Basi","ASCII","Alla calcolatrice"],pt:["Calculadora","Unidades","Histórico (ler / ✎ editar)","Voz","Voz indisponível","Edite qualquer valor","Bases","ASCII","Para a calculadora"],hi:["कैलकुलेटर","इकाई","इतिहास (पढ़ें / ✎ संपादित करें)","आवाज़","आवाज़ उपलब्ध नहीं","किसी भी मान को बदलें","संख्या आधार","ASCII","कैलकुलेटर में"],ko:["계산기","단위","기록 (읽기 / ✎ 편집)","음성","음성 사용 불가","값을 입력하면 모든 단위 갱신","진법","ASCII","계산기로"],zh:["計算機","單位","歷史（朗讀／✎編輯）","語音","語音無法使用","輸入任意數值以更新所有單位","進位","ASCII","送至計算機"]};
+const texts={ja:["電卓","単位","履歴（タップ：読む／長押し：編集）","読み上げ","音声が利用できません","入力した値を基準に全単位を更新","進数","ASCII","電卓へ戻す"],en:["Calculator","Units","History (tap: speak / hold: edit)","Speech","Voice unavailable","Edit any value to update all units","Bases","ASCII","Send to calculator"],de:["Rechner","Einheiten","Verlauf (tippen: vorlesen / halten: bearbeiten)","Sprache","Sprachausgabe nicht verfügbar","Alle Einheiten werden aktualisiert","Zahlensysteme","ASCII","Zum Rechner"],fr:["Calculatrice","Unités","Historique (appui long : modifier)","Voix","Voix indisponible","Modifier une valeur pour convertir","Bases","ASCII","Vers la calculatrice"],es:["Calculadora","Unidades","Historial (mantener: editar)","Voz","Voz no disponible","Editar cualquier valor","Bases","ASCII","A la calculadora"],it:["Calcolatrice","Unità","Cronologia (tieni premuto: modifica)","Voce","Voce non disponibile","Modifica un valore","Basi","ASCII","Alla calcolatrice"],pt:["Calculadora","Unidades","Histórico (segurar: editar)","Voz","Voz indisponível","Edite qualquer valor","Bases","ASCII","Para a calculadora"],hi:["कैलकुलेटर","इकाई","इतिहास (देर तक दबाएँ: संपादित करें)","आवाज़","आवाज़ उपलब्ध नहीं","किसी भी मान को बदलें","संख्या आधार","ASCII","कैलकुलेटर में"],ko:["계산기","단위","기록 (길게 눌러 편집)","음성","음성 사용 불가","값을 입력하면 모든 단위 갱신","진법","ASCII","계산기로"],zh:["計算機","單位","歷史（點按朗讀／長按編輯）","語音","語音無法使用","輸入任意數值以更新所有單位","進位","ASCII","送至計算機"]};
 const english={length:"Length",volume:"Volume",torque:"Torque",spring:"Spring rate",power:"Power",kinematic:"Kinematic viscosity",dynamic:"Dynamic viscosity",speed:"Speed",area:"Area",angle:"Angle",pressure:"Pressure",concentration:"Gas concentration",force:"Force",flow:"Volumetric flow",temperature:"Temperature",mass:"Mass"};
 const notes={length:"Japanese shaku and sun use the kanejaku standard.",volume:"US and UK liquid units are distinct.",pressure:"Same pressure reference only; does not convert gauge to absolute pressure. Water-column units are conventional.",concentration:"Gas volume / mole fractions, not mass concentration.",force:"kgf and lbf are force, not mass.",flow:"Same gas temperature and pressure; no conversion to standard flow.",temperature:"Temperature scale conversion.",mass:"Mass, not force."};
 let lang=localStorage.getItem("escalc-lang")||langs.find(([id])=>id.toLowerCase()===navigator.language.toLowerCase())?.[0]||langs.find(([id])=>id.split("-")[0]===navigator.language.split("-")[0])?.[0]||"en-US";
@@ -30,9 +30,96 @@ for(const [id,label] of langs){const o=document.createElement("option");o.value=
 $("lang").onchange=()=>{lang=$("lang").value;localStorage.setItem("escalc-lang",lang);localize();speech($("lang").selectedOptions[0].textContent)};
 $("mute").onclick=()=>{muted=!muted;localStorage.setItem("escalc-muted",muted?"1":"0");if(muted&&window.speechSynthesis)speechSynthesis.cancel();localize()};
 $("style").onclick=()=>{retro=!retro;localStorage.setItem("escalc-retro",retro?"1":"0");render();speech({ja:"かたつむり",fr:"escargot",de:"Schnecke",es:"caracol",it:"lumaca",pt:"caracol",ko:"달팽이",zh:"蝸牛",hi:"घोंघा"}[locale()]||"snail")};
-function displayExpression(){const expr=$("expression");expr.replaceChildren();for(let i=0;i<=calc.input.length;i++){if(i===calc.caret){const c=document.createElement("span");c.className="caret";expr.append(c)}if(i<calc.input.length){const n=document.createElement("span");n.textContent=fmt(calc.input[i]);n.onclick=()=>{calc.caret=i;render()};expr.append(n)}}if(calc.after&&!calc.input)expr.textContent="="}
-function render(){displayExpression();const v=$("value");v.textContent=fmt(calc.display);v.classList.toggle("retro",retro);v.style.fontSize=Math.min(72,Math.max(25,Math.floor((v.clientWidth||320)/Math.max(calc.display.length,5)*1.47)))+"px";if(!retroValue(v,fmt(calc.display)))v.setAttribute("aria-label",fmt(calc.display));$("memory").textContent=calc.memory===null?"":"M  "+fmt(calc.memory);$("undo").disabled=!calc.undo.length;$("left").disabled=calc.caret===0;$("right").disabled=calc.caret===calc.input.length;const h=$("history");h.replaceChildren();for(const item of calc.history){const row=document.createElement("div");row.className="history-row";const b=document.createElement("button");b.className="history-item";b.textContent=fmt(item.expression)+" = "+fmt(item.result);b.onclick=()=>readHistory(item);const e=document.createElement("button");e.className="edit";e.textContent="✎";e.setAttribute("aria-label","Edit expression");e.onclick=()=>{calc.recall(item);render()};row.append(b,e);h.append(row)}h.scrollTop=h.scrollHeight}
-function press(k){const c=calc.key(k);render();if(c==="result")speech(cue("=")+" "+numeral(calc.display));else if(c==="error")speech(cue("error"));else if(c)speech(cue(c))}
+
+let historySignature="", selectedHistory=null, expressionDrag=null, suppressExpressionClick=false;
+function moveCaret(index){
+ const next=Math.max(0,Math.min(calc.input.length,index));
+ if(next===calc.caret)return;
+ calc.caret=next;displayExpression();renderTools();
+}
+function displayExpression(){
+ const expr=$("expression"),line=document.createElement("span");
+ line.className="expression-line";
+ let caret;
+ for(let i=0;i<=calc.input.length;i++){
+  if(i===calc.caret){caret=document.createElement("span");caret.className="caret";caret.setAttribute("aria-hidden","true");line.append(caret)}
+  if(i<calc.input.length){const n=document.createElement("span");n.className="character";n.dataset.index=String(i);n.textContent=fmt(calc.input[i]);line.append(n)}
+ }
+ expr.replaceChildren(line);
+ if(caret&&expr.clientWidth){
+  const viewport=expr.getBoundingClientRect(),c=caret.getBoundingClientRect();
+  if(c.left<viewport.left+4)expr.scrollLeft-=viewport.left+4-c.left;
+  else if(c.right>viewport.right-4)expr.scrollLeft+=c.right-viewport.right+4;
+ }
+}
+const expr=$("expression");
+expr.addEventListener("pointerdown",e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ suppressExpressionClick=false;expressionDrag={id:e.pointerId,x:e.clientX,y:e.clientY,carry:0,dragged:false,vertical:false};
+});
+expr.addEventListener("pointermove",e=>{
+ const d=expressionDrag;if(!d||d.id!==e.pointerId||d.vertical)return;
+ const dx=e.clientX-d.x,dy=e.clientY-d.y;
+ if(!d.dragged){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){d.vertical=true;suppressExpressionClick=true;return}if(Math.abs(dx)<7)return;d.dragged=true;suppressExpressionClick=true;try{expr.setPointerCapture(e.pointerId)}catch{}}
+ d.carry+=dx;d.x=e.clientX;
+ const steps=Math.trunc(d.carry/12);if(steps){d.carry-=steps*12;moveCaret(calc.caret+steps)}
+});
+function endExpressionDrag(e){if(expressionDrag?.id===e.pointerId)expressionDrag=null}
+expr.addEventListener("pointerup",endExpressionDrag);expr.addEventListener("pointercancel",endExpressionDrag);
+expr.addEventListener("click",e=>{
+ if(suppressExpressionClick){suppressExpressionClick=false;return}
+ const n=e.target.closest?.(".character");if(n){const r=n.getBoundingClientRect();moveCaret(Number(n.dataset.index)+(e.clientX>r.left+r.width/2?1:0))}
+ else if(e.target===expr||e.target.classList.contains("expression-line"))moveCaret(calc.input.length);
+});
+function updateHistorySelection(){
+ for(const b of $("history").querySelectorAll(".history-item")){
+  if(calc.history[Number(b.dataset.index)]===selectedHistory)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
+ }
+}
+function recallHistory(item){
+ selectedHistory=item;calc.recall(item);calc.update();render();
+}
+function bindHistory(b,item){
+ let press=null,suppress=false;
+ function cancel(){if(press){clearTimeout(press.timer);press=null;suppress=true}}
+ b.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  cancel();suppress=false;press={id:e.pointerId,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{press=null;suppress=true;recallHistory(item)},500)};
+ });
+ b.addEventListener("pointermove",e=>{if(press?.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)cancel()});
+ b.addEventListener("pointercancel",cancel);b.addEventListener("pointerleave",cancel);
+ b.addEventListener("pointerup",e=>{if(press?.id===e.pointerId){clearTimeout(press.timer);press=null}});
+ b.addEventListener("contextmenu",e=>e.preventDefault());
+ b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){suppress=false;e.stopPropagation();if(e.shiftKey){e.preventDefault();recallHistory(item)}}});
+ b.addEventListener("click",e=>{if(suppress){suppress=false;return}readHistory(item)});
+}
+function renderHistory(){
+ const h=$("history"),sig=JSON.stringify([lang,calc.history]);
+ if(sig===historySignature){updateHistorySelection();return}
+ const oldTop=h.scrollTop,atBottom=h.scrollHeight-h.clientHeight-oldTop<12;
+ const oldLast=h.lastElementChild?.dataset.signature;
+ historySignature=sig;h.replaceChildren();
+ calc.history.forEach((item,i)=>{
+  const row=document.createElement("div");row.className="history-row";row.dataset.signature=JSON.stringify(item);
+  const b=document.createElement("button");b.type="button";b.className="history-item";b.dataset.index=String(i);
+  const a=document.createElement("span");a.className="history-formula";a.textContent=fmt(item.expression);
+  const r=document.createElement("span");r.className="history-result";r.textContent="= "+fmt(item.result);
+  b.append(a,r);bindHistory(b,item);row.append(b);h.append(row);
+ });
+ if(atBottom||!oldLast||oldLast!==h.lastElementChild?.dataset.signature)h.scrollTop=h.scrollHeight;else h.scrollTop=oldTop;
+ updateHistorySelection();
+}
+function renderTools(){
+ $("undo").disabled=!calc.undo.length;$("left").disabled=calc.caret===0;$("right").disabled=calc.caret===calc.input.length;
+}
+function render(){
+ displayExpression();const v=$("value");v.textContent=fmt(calc.display);v.classList.toggle("retro",retro);
+ v.style.fontSize=Math.min(72,Math.max(25,Math.floor((v.clientWidth||320)/Math.max(calc.display.length,5)*1.47)))+"px";
+ if(!retroValue(v,fmt(calc.display)))v.setAttribute("aria-label",fmt(calc.display));
+ const memory=$("memory");memory.hidden=calc.memory===null;memory.textContent=calc.memory===null?"":"M  "+fmt(calc.memory);
+ renderTools();renderHistory();
+}
+function press(k){const c=calc.key(k);if(c==="result"||k==="C")selectedHistory=null;render();if(c==="result")speech(cue("=")+" "+numeral(calc.display));else if(c==="error")speech(cue("error"));else if(c)speech(cue(c))}
 const keys=["M","MC","(",")","C","√","DEL","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","="];for(const key of keys){const b=document.createElement("button");b.type="button";b.dataset.key=key;b.textContent=key;b.className="key "+(key==="="?"equals":/[+−×÷]/.test(key)?"operator":"M MC ( ) C √ DEL ±".split(" ").includes(key)?"utility":"number");b.onclick=()=>press(key);$("keys").append(b)}
 for(const [id,k] of [["undo","UNDO"],["power","^"],["left","◀"],["right","▶"]])$(id).onclick=()=>press(k);
 $("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",render);
@@ -49,5 +136,5 @@ function asciiChar(n){return n<32?asciiNames[n]:n===32?"SPACE":n===127?"DEL":Str
 function fillAscii(){const refs=[];function values(){return [asciiChar(asciiCode),asciiCode.toString(2).padStart(8,"0"),String(asciiCode),asciiCode.toString(16).toUpperCase().padStart(2,"0")]}function refresh(i,x){try{let n;if(i===0){const a=x.value;n=a.length===1?a.charCodeAt(0):a.toUpperCase()==="SPACE"?32:a.toUpperCase()==="DEL"?127:asciiNames.indexOf(a.toUpperCase())}else n=Number(parseRadix(x.value,[0,2,10,16][i]));if(!Number.isInteger(n)||n<0||n>127)throw Error();asciiCode=n;const v=values();refs.forEach((r,j)=>{if(j!==i)r.value=v[j]})}catch{refs.forEach((r,j)=>{if(j!==i)r.value=""})}}["ASCII","BIN","DEC","HEX"].forEach((l,i)=>refs.push(field(l,values()[i],x=>refresh(i,x),false)));$("unit-note").textContent="ASCII 0–127"}
 function renderUnits(){const gsel=$("group");gsel.replaceChildren();for(const [id,title] of [...groups.map(g=>[g.id,labelGroup(g)]),["radix",t()[6]],["ascii",t()[7]],["currency",groupText("currency",tr("通貨","Currency"))]]){const option=document.createElement("option");option.value=id;option.textContent=title;gsel.append(option)}gsel.value=group;$("fields").replaceChildren();if(group==="radix")fillRadix();else if(group==="ascii")fillAscii();else if(group==="currency")fillCurrency();else fillPhysical(groups.find(g=>g.id===group)||groups[0])}
 $("group").onchange=()=>{group=$("group").value;unitSource=0;unitValue="1";renderUnits()};
-function localize(){document.documentElement.lang=lang;$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];$("mute").textContent=muted?"🔇":"🔊";$("mute").title=t()[3];$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
+function localize(){document.documentElement.lang=lang;$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",locale()==="ja"?"数式：左右スワイプでカーソル移動":"Expression: swipe left or right to move cursor");$("mute").textContent=muted?"🔇":"🔊";$("mute").title=t()[3];$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
 localize();

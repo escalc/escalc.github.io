@@ -4,7 +4,7 @@ Multilingual voice calculator and unit converter. Open https://escalc.github.io/
 ## Web v0.2.0 (and v0.1.0 calculator)
 Port of the calculator and physical-unit conversion from the Android project. Six-row keypad, M/MC, undo, caret movement, history, square root, right-associative power, localized speech using Web Speech API, retro/modern display using the original snail control, keyboard entry, 16 physical conversion groups, BIN/DEC/HEX (signed 256-bit integers), ASCII 0–127. Calculator uses BigInt-based decimal operations rounded to 11 significant digits; square roots and fractional powers use approximate JavaScript math. PWA manifest and offline cache included. Voices, regional availability, and device installation depend on browser/OS.
 
-Tap a result/history row to speak; tap the pencil to restore a historical expression. No account, analytics or external API required for the current functions. Language, display style, speech setting stored locally. Calculations and history are in memory.
+Tap a result/history row to speak; long-press a history row to restore a historical expression (Shift+Enter with keyboard focus also works). No account, analytics or external API required for the current functions. Language, display style, speech setting stored locally. Calculations and history are in memory.
 
 v0.2.0 adds all 11 Android motorcycle reference calculators, a static geometry comparison requiring user measurements (not safe riding angles), clothing/shoe/glove reference sizing, 18 spoken animal cards, currency reference conversion via Frankfurter v2 (currency codes only, dated cached rates), existing original approximate bitmap digits, and localized unit names. New advanced forms follow the Android Japanese/English fallback. Device speech, API connectivity and offline installation still require live verification.
 
@@ -13,3 +13,6 @@ Settings → Pages → Deploy from a branch → main → / (root) → Save.
 
 ## Automatic updates (v0.2.2)
 Checks version.json at startup, foreground resume, reconnection, and every 60 seconds while visible. Reload after 4 seconds idle, preserving current calculation and screen data in sessionStorage. Service worker precaches versioned shell and applies updates automatically; version.json is always network-only. On future releases bump the HTML version, versioned script URLs, service-worker VERSION, and version.json together. Browser/PWA update behavior needs device verification.
+
+## Calculator layout (v0.2.3)
+Matches the Android three independent panels: scrollable history with two-line entries, a white expression editor (horizontal swipes move the caret in 12-pixel steps), and a separate numeric display. Tap a history entry to speak, hold for 500 ms to recall. Vertical scrolling does not select an entry.
