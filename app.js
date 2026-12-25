@@ -106,7 +106,7 @@ function selectDisplayLanguage(id){
  if(!langs.some(([tag])=>tag===id))return;
  lang=id;$("lang").value=id;localStorage.setItem("escalc-lang",lang);
  const dialog=$("language-dialog");if(dialog.open)dialog.close();
- localize();openVoiceSettings();
+ localize();openVoiceSettings();speech(langs.find(([tag])=>tag===id)?.[1]||"");
 }
 function updateLanguageMenu(){
  $("language-current").textContent=langs.find(([id])=>id===lang)?.[1]||"English";
@@ -131,7 +131,7 @@ $("lang").onchange=()=>selectDisplayLanguage($("lang").value);
 $("language-menu").onclick=openLanguageMenu;
 $("language-dialog").addEventListener("close",()=>$("language-menu").setAttribute("aria-expanded","false"));
 $("voice-settings").onclick=openVoiceSettings;
-$("voice-choice").onchange=()=>{const choice=$("voice-choice").value;if(choice!=="auto"&&!matchingVoices(window.speechSynthesis?.getVoices()||[]).some(v=>voiceId(v)===choice))return;voicePrefs[locale()]=choice;try{localStorage.setItem("escalc-voice-prefs-v1",JSON.stringify(voicePrefs))}catch{}refreshVoiceSettings()};
+$("voice-choice").onchange=()=>{const choice=$("voice-choice").value;if(choice!=="auto"&&!matchingVoices(window.speechSynthesis?.getVoices()||[]).some(v=>voiceId(v)===choice))return;voicePrefs[locale()]=choice;try{localStorage.setItem("escalc-voice-prefs-v1",JSON.stringify(voicePrefs))}catch{}refreshVoiceSettings();const actual=getActualVoice(window.speechSynthesis?.getVoices()||[]);if(actual)speech(voiceRegionName(actual.lang))};
 $("voice-test").onclick=()=>speech(numeral("1234.56"),true);
 window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoiceSettings);
 $("mute").onclick=()=>{muted=!muted;localStorage.setItem("escalc-muted",muted?"1":"0");if(muted&&window.speechSynthesis)speechSynthesis.cancel();localize()};
