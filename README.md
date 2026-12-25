@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.19
+
+Trial UI: changing the display language immediately opens the voice region dialog. Keep the existing Voice button as a fallback until the flow is verified on actual devices. Normalize underscore locale tags and display region names in the chosen UI language, never OS-localized voice names. Number same-region voices for differentiation; place available voices ahead of disabled regions.
+
 ## v0.2.18
 
 Add Brazilian Portuguese UI (all translation keys), restoring eight display languages. A separate Voice dialog lists actual browser-reported voices for the chosen language, with unavailable priority regions disabled. Spanish prioritizes Peru and neighboring countries after the browser's matching regional preference; Brazilian Portuguese prioritizes Brazil. Preview reads 1234.56 using the selected real voice. Store choices separately by UI language; do not silently substitute an explicitly selected unavailable voice. No dialect-flavored speech is added.

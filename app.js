@@ -46,26 +46,39 @@ function getActualVoice(all){
  if(selected!=="auto")return choices.find(v=>voiceId(v)===selected)||null;
  return autoVoice(choices,[...(navigator.languages||[]),navigator.language],locale(),regionalVoiceTags[locale()]||[lang]);
 }
-function voiceRegionName(tag){
- try{const reg=new Intl.Locale(tag).region;return reg?new Intl.DisplayNames([lang],{type:"region"}).of(reg):tag}catch{return tag}
+function canonicalVoiceTag(tag){
+ const value=String(tag||"").replaceAll("_","-");
+ try{return Intl.getCanonicalLocales(value)[0]||value}catch{return value}
 }
-function voiceLabel(v){return voiceRegionName(v.lang)+" ("+v.lang+") — "+v.name}
+function voiceRegionName(tag){
+ const normalized=canonicalVoiceTag(tag);
+ try{const reg=new Intl.Locale(normalized).region;return reg?new Intl.DisplayNames([lang],{type:"region"}).of(reg):normalized}catch{return normalized}
+}
+function voiceLabel(v,list){
+ const tag=normalizeVoiceTag(v.lang),group=list.filter(x=>normalizeVoiceTag(x.lang)===tag).sort((x,y)=>voiceId(x).localeCompare(voiceId(y),"en"));
+ const index=group.findIndex(x=>voiceId(x)===voiceId(v));
+ // OS-provided voice names can be in the device language, not the display language.
+ return voiceRegionName(v.lang)+" ("+canonicalVoiceTag(v.lang)+")"+(group.length>1?" · "+(index+1):"");
+}
 function refreshVoiceSettings(){
- const select=$("voice-choice"),dialog=$("voice-dialog"),all=window.speechSynthesis?.getVoices()||[],list=matchingVoices(all),pref=chosenVoiceId();
+ const select=$("voice-choice"),all=window.speechSynthesis?.getVoices()||[],list=matchingVoices(all),pref=chosenVoiceId();
  select.replaceChildren();
  const add=(value,label,disabled=false)=>{const o=document.createElement("option");o.value=value;o.textContent=label;o.disabled=disabled;select.append(o)};
  add("auto",tr("自動","Automatic"));
  const priorities=regionalVoiceTags[locale()]||[lang];
  const tags=[...new Set([...priorities,...list.map(v=>v.lang)].map(normalizeVoiceTag))];
+ // Keep available voices at the top so the user does not scroll past unusable countries.
  for(const tag of tags){
   const voices=list.filter(v=>normalizeVoiceTag(v.lang)===tag);
-  if(voices.length)for(const v of voices)add(voiceId(v),voiceLabel(v));
-  else add("unavailable:"+tag,voiceRegionName(tag)+" ("+tag+") — "+tr("利用不可","Unavailable"),true);
+  for(const v of voices)add(voiceId(v),voiceLabel(v,list));
  }
- if(pref!=="auto"&&!list.some(v=>voiceId(v)===pref)){let name="";try{name=JSON.parse(pref)[2]||""}catch{}add(pref,(name?name+" — ":"")+tr("選択した音声は利用できません","Selected voice unavailable"),true)}
+ for(const tag of tags)if(!list.some(v=>normalizeVoiceTag(v.lang)===tag)){
+  add("unavailable:"+tag,voiceRegionName(tag)+" ("+canonicalVoiceTag(tag)+") — "+tr("利用不可","Unavailable"),true);
+ }
+ if(pref!=="auto"&&!list.some(v=>voiceId(v)===pref)){let tag="";try{tag=JSON.parse(pref)[0]||""}catch{}add(pref,(tag?voiceRegionName(tag)+" ("+canonicalVoiceTag(tag)+") — ":"")+tr("選択した音声は利用できません","Selected voice unavailable"),true)}
  select.value=pref;
  const actual=getActualVoice(all);
- $("voice-current").textContent=actual?tr("実際の音声","Actual voice")+": "+voiceLabel(actual):pref!=="auto"?tr("選択した音声は利用できません","Selected voice unavailable"):tr("対応する音声がありません","No matching voice available");
+ $("voice-current").textContent=actual?tr("実際の音声","Actual voice")+": "+voiceLabel(actual,list):pref!=="auto"?tr("選択した音声は利用できません","Selected voice unavailable"):tr("対応する音声がありません","No matching voice available");
  $("voice-test").disabled=!actual;
  $("voice-title").textContent=tr("音声","Voice");
  $("voice-settings").textContent=tr("音声","Voice");
@@ -74,13 +87,14 @@ function refreshVoiceSettings(){
  $("voice-hint").textContent=tr("このブラウザが報告する音声だけを選択できます。","Only voices reported by this browser can be selected.");
  $("voice-close").setAttribute("aria-label",tr("閉じる","Close"));
 }
+function openVoiceSettings(){refreshVoiceSettings();const dlg=$("voice-dialog");if(!dlg.open)dlg.showModal()}
 function speech(text,preview=false){
  if((muted&&!preview)||!text)return;
  if(!("speechSynthesis" in window)){ $("voice-status").textContent=t()[4];return}
  const synth=window.speechSynthesis,voices=synth.getVoices(),v=getActualVoice(voices);
  if(!v&&(voices.length||chosenVoiceId()!=="auto")){$("voice-status").textContent=t()[4];return}
  const u=new SpeechSynthesisUtterance(text);
- u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=1;
+ u.lang=v?canonicalVoiceTag(v.lang):lang;if(v)u.voice=v;u.rate=1;
  u.onerror=e=>{if(!["interrupted","canceled"].includes(e.error))$("voice-status").textContent=t()[4]};
  synth.cancel();synth.speak(u);$("voice-status").textContent=""
 }
@@ -88,8 +102,8 @@ function numeral(s){if(s==="Error")return cue("error");if(s.includes("E")){retur
 function fmt(s){if(s==="Error")return cue("error");return s.replaceAll(".",new Intl.NumberFormat(lang).formatToParts(1.2).find(p=>p.type==="decimal")?.value||".")}
 function readHistory(item){const tokens=item.expression.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?|[+−×÷^√()\-]/g)||[];speech(tokens.map(x=>x==="-"?cue("±"):keyNames.includes(x)?cue(x):numeral(x)).join(" ")+" "+cue("=")+" "+numeral(item.result))}
 for(const [id,label] of langs){const o=document.createElement("option");o.value=id;o.lang=id;o.translate=false;o.textContent=label;$("lang").append(o)}$("lang").value=lang;
-$("lang").onchange=()=>{lang=$("lang").value;localStorage.setItem("escalc-lang",lang);localize();speech($("lang").selectedOptions[0].textContent)};
-$("voice-settings").onclick=()=>{refreshVoiceSettings();$("voice-dialog").showModal()};
+$("lang").onchange=()=>{lang=$("lang").value;localStorage.setItem("escalc-lang",lang);localize();openVoiceSettings()};
+$("voice-settings").onclick=openVoiceSettings;
 $("voice-choice").onchange=()=>{const choice=$("voice-choice").value;if(choice!=="auto"&&!matchingVoices(window.speechSynthesis?.getVoices()||[]).some(v=>voiceId(v)===choice))return;voicePrefs[locale()]=choice;try{localStorage.setItem("escalc-voice-prefs-v1",JSON.stringify(voicePrefs))}catch{}refreshVoiceSettings()};
 $("voice-test").onclick=()=>speech(numeral("1234.56"),true);
 window.speechSynthesis?.addEventListener?.("voiceschanged",refreshVoiceSettings);
