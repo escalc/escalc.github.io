@@ -37,6 +37,18 @@ function moveCaret(index){
  if(next===calc.caret)return;
  calc.caret=next;displayExpression();renderTools();
 }
+
+const desktopPointer=window.matchMedia("(hover: hover) and (pointer: fine)");
+let desktopScale=1;
+function desktopScaleFor(width,height){return Math.max(.25,Math.min(1,(width-14)/390,(height-14)/780))}
+function fitDesktop(){
+ const mobile=navigator.userAgentData?.mobile===true||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+ const pc=!mobile&&(desktopPointer.matches||/Windows NT|Macintosh|X11|CrOS|Linux x86/i.test(navigator.userAgent));
+ document.body.classList.toggle("desktop-layout",pc);
+ document.body.classList.toggle("desktop-transform",pc&&!(window.CSS?.supports?.("zoom","1")));
+ desktopScale=pc?desktopScaleFor(window.innerWidth,window.innerHeight):1;
+ document.body.style.setProperty("--desktop-scale",String(desktopScale));
+}
 function displayExpression(){
  const expr=$("expression"),line=document.createElement("span");
  line.className="expression-line";
@@ -48,8 +60,9 @@ function displayExpression(){
  expr.replaceChildren(line);
  if(caret&&expr.clientWidth){
   const viewport=expr.getBoundingClientRect(),c=caret.getBoundingClientRect();
-  if(c.left<viewport.left+4)expr.scrollLeft-=viewport.left+4-c.left;
-  else if(c.right>viewport.right-4)expr.scrollLeft+=c.right-viewport.right+4;
+  const scale=desktopScale||1,margin=4*scale;
+  if(c.left<viewport.left+margin)expr.scrollLeft-=(viewport.left+margin-c.left)/scale;
+  else if(c.right>viewport.right-margin)expr.scrollLeft+=(c.right-viewport.right+margin)/scale;
  }
 }
 const expr=$("expression");
@@ -60,9 +73,9 @@ expr.addEventListener("pointerdown",e=>{
 expr.addEventListener("pointermove",e=>{
  const d=expressionDrag;if(!d||d.id!==e.pointerId||d.vertical)return;
  const dx=e.clientX-d.x,dy=e.clientY-d.y;
- if(!d.dragged){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){d.vertical=true;suppressExpressionClick=true;return}if(Math.abs(dx)<7)return;d.dragged=true;suppressExpressionClick=true;try{expr.setPointerCapture(e.pointerId)}catch{}}
+ if(!d.dragged){if(Math.abs(dy)>10*desktopScale&&Math.abs(dy)>Math.abs(dx)){d.vertical=true;suppressExpressionClick=true;return}if(Math.abs(dx)<7*desktopScale)return;d.dragged=true;suppressExpressionClick=true;try{expr.setPointerCapture(e.pointerId)}catch{}}
  d.carry+=dx;d.x=e.clientX;
- const steps=Math.trunc(d.carry/12);if(steps){d.carry-=steps*12;moveCaret(calc.caret+steps)}
+ const step=12*desktopScale,steps=Math.trunc(d.carry/step);if(steps){d.carry-=steps*step;moveCaret(calc.caret+steps)}
 });
 function endExpressionDrag(e){if(expressionDrag?.id===e.pointerId)expressionDrag=null}
 expr.addEventListener("pointerup",endExpressionDrag);expr.addEventListener("pointercancel",endExpressionDrag);
@@ -86,7 +99,7 @@ function bindHistory(b,item){
   if(!e.isPrimary||e.button!==0)return;
   cancel();suppress=false;press={id:e.pointerId,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{press=null;suppress=true;recallHistory(item)},500)};
  });
- b.addEventListener("pointermove",e=>{if(press?.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)cancel()});
+ b.addEventListener("pointermove",e=>{if(press?.id===e.pointerId&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10*desktopScale)cancel()});
  b.addEventListener("pointercancel",cancel);b.addEventListener("pointerleave",cancel);
  b.addEventListener("pointerup",e=>{if(press?.id===e.pointerId){clearTimeout(press.timer);press=null}});
  b.addEventListener("contextmenu",e=>e.preventDefault());
@@ -122,7 +135,7 @@ function render(){
 function press(k){const c=calc.key(k);if(c==="result"||k==="C")selectedHistory=null;render();if(c==="result")speech(cue("=")+" "+numeral(calc.display));else if(c==="error")speech(cue("error"));else if(c)speech(cue(c))}
 const keys=["M","MC","(",")","C","√","DEL","÷","7","8","9","×","4","5","6","−","1","2","3","+","±","0",".","="];for(const key of keys){const b=document.createElement("button");b.type="button";b.dataset.key=key;b.textContent=key;b.className="key "+(key==="="?"equals":/[+−×÷]/.test(key)?"operator":"M MC ( ) C √ DEL ±".split(" ").includes(key)?"utility":"number");b.onclick=()=>press(key);$("keys").append(b)}
 for(const [id,k] of [["undo","UNDO"],["power","^"],["left","◀"],["right","▶"]])$(id).onclick=()=>press(k);
-$("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",render);
+$("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",()=>{fitDesktop();render()});desktopPointer.addEventListener?.("change",()=>{fitDesktop();render()});
 document.addEventListener("keydown",e=>{if(mode!=="calculator"||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if($("about").open)return;const r={Enter:"=",Backspace:"DEL",Delete:"C",Escape:"C","*":"×","/":"÷","-":"−","ArrowLeft":"◀","ArrowRight":"▶",",":".",p:"%",z:"UNDO"}[e.key]||e.key;if(keys.includes(r)||["^","%","UNDO","◀","▶"].includes(r)){e.preventDefault();press(r)}});
 function selectMode(m){mode=m;document.body.classList.toggle("calculator-mode",m==="calculator");for(const [id,tab] of [["calculator","calc-tab"],["units","units-tab"],["bike","bike-tab"],["apparel","apparel-tab"],["animals","animals-tab"]]){$(id).hidden=m!==id;$(tab).classList.toggle("active",m===id);$(tab).setAttribute("aria-selected",String(m===id))}$("quick").hidden=m!=="calculator";if(m==="units")renderUnits();else if(m==="bike")renderBike();else if(m==="apparel")renderApparel();else if(m==="animals")renderAnimals();else render()}
 $("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=()=>{try{const v=Dec.from(calc.display);if(v.e<0)throw Error();if(digits(v.n)+v.e>78)throw Error();const i=v.n*pow10(v.e);if(abs(i)>((1n<<256n)-1n))throw Error();radixValue=i.toString()}catch{radixValue=""}group="radix";selectMode("units")};
@@ -138,4 +151,5 @@ function renderUnits(){const gsel=$("group");gsel.replaceChildren();for(const [i
 $("group").onchange=()=>{group=$("group").value;unitSource=0;unitValue="1";renderUnits()};
 function localize(){document.documentElement.lang=lang;$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",locale()==="ja"?"数式：左右スワイプでカーソル移動":"Expression: swipe left or right to move cursor");$("mute").textContent=muted?"🔇":"🔊";$("mute").title=muted?(locale()==="ja"?"読み上げをオン":"Enable speech"):(locale()==="ja"?"読み上げをオフ":"Mute speech");$("mute").setAttribute("aria-label",$("mute").title);$("mute").setAttribute("aria-pressed",String(!muted));$("about-button").setAttribute("aria-label",locale()==="ja"?"EsCalcについて":"About EsCalc");$("about-close").setAttribute("aria-label",locale()==="ja"?"閉じる":"Close");$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
 $("about-button").onclick=()=>$("about").showModal();
+fitDesktop();
 localize();

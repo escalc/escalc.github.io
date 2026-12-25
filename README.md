@@ -28,3 +28,6 @@ Launcher icon WEB label moved below the calculator keys.
 
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
+
+## v0.2.8
+Desktop browsers keep a centered 390 × 780 CSS-pixel phone-layout surface with six keypad rows and adaptive history. It automatically scales down with the browser viewport, fitting the full calculator under ordinary PC window sizes; the physical screen and browser UI zoom are not changed. Unit and reference forms retain scrolling when needed. Mobile layout stays responsive. Legacy browsers without CSS zoom use a transform fallback.
