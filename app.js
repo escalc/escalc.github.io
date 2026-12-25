@@ -46,7 +46,8 @@ function desktopFitFor(width,height,compact=false){
  return {scale,width:390,height:780};
 }
 let compactResizeTimer=0,compactLastHeight=-1;
-function isCompactWindow(){return location.hash==="#compact"&&!!window.opener&&!window.opener.closed&&!window.matchMedia("(display-mode: standalone)").matches}
+function isCompactMode(){return location.hash==="#compact"}
+function isCompactWindow(){return isCompactMode()&&!!window.opener&&!window.opener.closed&&!window.matchMedia("(display-mode: standalone)").matches}
 function compactWidthForHeight(height){return Math.round(Math.max(1,Math.min(780,height))/2)}
 function syncCompactWindow(){
  // A browser-created tab or installed PWA is not under our window-size control.
@@ -65,6 +66,34 @@ function syncCompactWindow(){
   try{window.resizeTo(target+chrome,window.outerHeight)}catch{}
  },180);
 }
+function getWindowState(){
+ return {calc:{...calc.snapshot(),history:calc.history,undo:calc.undo},lang,muted,retro,mode,group,radixValue,unitSource,unitValue,asciiCode};
+}
+function applyWindowState(state){
+ if(!state||!state.calc)return false;
+ const s=JSON.parse(JSON.stringify(state));
+ Object.assign(calc,s.calc);
+ if(langs.some(([id])=>id===s.lang)){lang=s.lang;$("lang").value=lang;}
+ muted=!!s.muted;retro=!!s.retro;
+ group=s.group;radixValue=s.radixValue;unitSource=s.unitSource;unitValue=s.unitValue;asciiCode=s.asciiCode;
+ selectedHistory=null;historySignature="";
+ selectMode(["calculator","units","bike","apparel","animals"].includes(s.mode)?s.mode:"calculator");
+ localize();return true;
+}
+window.escalcWindowState={get:getWindowState,apply:applyWindowState};
+function returnToNormal(){
+ try{
+  const parent=window.opener;
+  if(parent&&!parent.closed&&parent.location.origin===location.origin&&parent.escalcWindowState?.apply(getWindowState())){
+   parent.focus();window.close();return;
+  }
+ }catch{}
+ // The browser may open a standalone app instead of a script-owned popup.
+ // Keep the active calculation intact when the original window cannot be restored.
+ const url=new URL(location.href);url.hash="";
+ history.replaceState(history.state,"",url.href);
+ fitDesktop();render();
+}
 function openCompact(){
  // Preserve the existing calculator's aspect ratio and its displayed size.
  const fit=desktopFitFor(window.innerWidth,window.innerHeight,isCompactWindow());
@@ -78,9 +107,9 @@ function openCompact(){
 }
 function updateCompactButton(){
  const pc=document.body.classList.contains("desktop-layout");
- const button=$("quick");button.hidden=!pc||isCompactWindow();
- button.textContent=locale()==="ja"?"小窓":"Compact";
- button.title=locale()==="ja"?"電卓サイズの小窓で開く":"Open calculator-sized window";
+ const button=$("quick"),compact=isCompactMode();button.hidden=!pc;
+ button.textContent=locale()==="ja"?(compact?"通常窓":"小窓"):(compact?"Normal":"Compact");
+ button.title=locale()==="ja"?(compact?"元の通常ウィンドウへ戻す":"電卓サイズの小窓で開く"):(compact?"Return to normal window":"Open calculator-sized window");
  button.setAttribute("aria-label",button.title);
 }
 function fitDesktop(){
@@ -88,8 +117,8 @@ function fitDesktop(){
  const pc=!mobile&&(desktopPointer.matches||/Windows NT|Macintosh|X11|CrOS|Linux x86/i.test(navigator.userAgent));
  document.body.classList.toggle("desktop-layout",pc);
  document.body.classList.toggle("desktop-transform",pc&&!(window.CSS?.supports?.("zoom","1")));
- const compact=pc&&isCompactWindow();
- if(pc&&location.hash==="#compact"&&!compact){const url=new URL(location.href);url.hash="";history.replaceState(history.state,"",url.href)}
+ const compact=pc&&isCompactMode();
+
  const fit=pc?desktopFitFor(window.innerWidth,window.innerHeight,compact):{scale:1,width:390,height:780};
  desktopScale=fit.scale;
  document.body.classList.toggle("desktop-compact",compact);
@@ -188,7 +217,7 @@ for(const [id,k] of [["undo","UNDO"],["power","^"],["left","◀"],["right","▶"
 $("value").onclick=()=>speech(numeral(calc.display));window.addEventListener("resize",()=>{fitDesktop();render();syncCompactWindow()});desktopPointer.addEventListener?.("change",()=>{fitDesktop();render()});
 document.addEventListener("keydown",e=>{if(mode!=="calculator"||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if($("about").open)return;const r={Enter:"=",Backspace:"DEL",Delete:"C",Escape:"C","*":"×","/":"÷","-":"−","ArrowLeft":"◀","ArrowRight":"▶",",":".",p:"%",z:"UNDO"}[e.key]||e.key;if(keys.includes(r)||["^","%","UNDO","◀","▶"].includes(r)){e.preventDefault();press(r)}});
 function selectMode(m){mode=m;document.body.classList.toggle("calculator-mode",m==="calculator");for(const [id,tab] of [["calculator","calc-tab"],["units","units-tab"],["bike","bike-tab"],["apparel","apparel-tab"],["animals","animals-tab"]]){$(id).hidden=m!==id;$(tab).classList.toggle("active",m===id);$(tab).setAttribute("aria-selected",String(m===id))}updateCompactButton();if(m==="units")renderUnits();else if(m==="bike")renderBike();else if(m==="apparel")renderApparel();else if(m==="animals")renderAnimals();else render()}
-$("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=openCompact;
+$("calc-tab").onclick=()=>selectMode("calculator");$("units-tab").onclick=()=>selectMode("units");$("bike-tab").onclick=()=>selectMode("bike");$("apparel-tab").onclick=()=>selectMode("apparel");$("animals-tab").onclick=()=>selectMode("animals");$("quick").onclick=()=>isCompactMode()?returnToNormal():openCompact();
 function labelGroup(g){return locale()==="ja"?g.title:groupText(g.id,english[g.id]||g.title)}
 function field(label,value,fn,voice=true){const row=document.createElement("label");row.className="unit-row";const input=document.createElement("input");input.type="text";input.inputMode="decimal";input.value=value;input.autocomplete="off";input.addEventListener("input",()=>fn(input));if(voice)input.addEventListener("focus",()=>{if(input.value)speech(spokenQuantity(input.value,label))});const title=document.createElement("span");title.textContent=label;row.append(title,input);$("fields").append(row);return input}
 function fillPhysical(g){const refs=[];const refresh=(source,input)=>{unitSource=source;unitValue=input.value;try{const raw=input.value.trim().replace(",",".");if(!raw||!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?$/.test(raw)||raw.length>80)throw Error();const from=g.units[source];const base=Dec.from(raw).add(Dec.from(from[2]),16).mul(Dec.from(from[1]),16);g.units.forEach((unit,i)=>{if(i!==source)refs[i].value=base.div(Dec.from(unit[1]),16).sub(Dec.from(unit[2]),16).round(10).format(15)})}catch{refs.forEach((r,i)=>{if(i!==source)r.value=""})}};g.units.forEach((u,i)=>refs.push(field(u[0],i===unitSource?unitValue:"",input=>refresh(i,input))));refresh(unitSource,refs[unitSource]);$("unit-note").textContent=locale()==="ja"?g.note:notes[g.id]||""}
@@ -203,3 +232,6 @@ function localize(){document.documentElement.lang=lang;updateCompactButton();$("
 $("about-button").onclick=()=>{$("compact-status").textContent="";$("about").showModal()};$("compact-open").onclick=openCompact;
 fitDesktop();syncCompactWindow();
 localize();
+if(isCompactMode()){
+ try{if(window.opener&&!window.opener.closed&&window.opener.location.origin===location.origin)applyWindowState(window.opener.escalcWindowState?.get())}catch{}
+}

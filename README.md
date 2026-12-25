@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.15
+
+The compact window now offers a Normal button (通常窓), distinct from calculation UNDO. For same-origin script-opened windows, calculator expression, result, history, memory and undo state are copied into the popup and back to its opener. When the original window cannot be accessed, retain the current state and switch to normal layout without closing it. Disable browser automatic translation hints so EsCalc's own language selection controls UI text.
+
 ## v0.2.14
 
 Hide the Compact button inside the compact window, removing the manual width-fit action and its browser restriction alert. Retain automatic width adjustment when the user changes window height, subject to browser limits.
