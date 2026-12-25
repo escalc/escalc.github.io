@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.23
+
+Extend speech to bike, clothing, unit and currency conversion screens: tap input fields to hear label/current value, read full values on user input, announce selected items and mode tabs, read result labels with values, and tap notes/help to hear their text. BIN/HEX field digits are spelled individually. Respect mute and selected regional voice, and avoid automatic reading of recalculated outputs. Other calculator behavior is unchanged.
+
 ## v0.2.22
 
 Read the selected language name on every selection, including reselecting the current language. When the regional voice changes, read its country name using the newly chosen voice. Respect mute; the explicit preview remains available.
