@@ -2,10 +2,10 @@
 (() => {
  const version=document.querySelector('meta[name="escalc-version"]').content;
  const stateKey="escalc-update-state-v1",attemptKey="escalc-update-attempt-v1";
- let pending=null,checking=false,reloading=false,lastActivity=0,lastCheck=0,timer=null,registration=null;
+ let pending=null,checking=false,reloading=false,lastActivity=0,lastCheck=0,timer=null,registration=null,statusTimer=null;
  const status=document.getElementById("update-status");
  const msg=(ja,en)=>typeof locale==="function"&&locale()==="ja"?ja:en;
- function setStatus(s){status.textContent=s;status.hidden=!s}
+ function setStatus(s){clearTimeout(statusTimer);status.textContent=s;status.hidden=!s;if(s)statusTimer=setTimeout(()=>{status.hidden=true},5000)}
  function newer(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
  function saveState(target){
    try{const s={target,at:Date.now(),calc:{input:calc.input,caret:calc.caret,display:calc.display,memory:calc.memory,after:calc.after,error:calc.error,history:calc.history,undo:calc.undo},mode,group,radixValue,unitSource,unitValue,asciiCode,bikeId,bikeInputs,leanInputs,apparelCategory,shoeSystem,shoeInput,clothingStyle,clothingRegion,clothingIndex,waistUnit,waistInput,gloveInput,curBase,curQuote,curAmount};sessionStorage.setItem(stateKey,JSON.stringify(s));return true}catch{return false}

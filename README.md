@@ -16,3 +16,6 @@ Checks version.json at startup, foreground resume, reconnection, and every 60 se
 
 ## Calculator layout (v0.2.3)
 Matches the Android three independent panels: scrollable history with two-line entries, a white expression editor (horizontal swipes move the caret in 12-pixel steps), and a separate numeric display. Tap a history entry to speak, hold for 500 ms to recall. Vertical scrolling does not select an entry.
+
+## Compact layout (v0.2.4)
+Portrait keypad rows are 55 CSS pixels, matching the 55dp Android key height; numeric panel is reduced to 78px (68px in compact viewports). Tap EsCalc ⓘ to see the version and GitHub link. The speaker button toggles spoken output; update notifications are transient and do not take layout space. Landscape retains flexible key heights. The green history panel flexes with the available viewport and becomes independently scrollable, preserving the keypad height. Extremely short portrait viewports may still need page scrolling to preserve key size.
