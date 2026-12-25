@@ -4,7 +4,7 @@
  const stateKey="escalc-update-state-v1",attemptKey="escalc-update-attempt-v1";
  let pending=null,checking=false,reloading=false,lastActivity=0,lastCheck=0,timer=null,registration=null,statusTimer=null;
  const status=document.getElementById("update-status");
- const msg=(ja,en)=>typeof locale==="function"&&locale()==="ja"?ja:en;
+ const msg=(ja,en)=>typeof tr==="function"?tr(ja,en):en;
  function setStatus(s){clearTimeout(statusTimer);status.textContent=s;status.hidden=!s;if(s)statusTimer=setTimeout(()=>{status.hidden=true},5000)}
  function newer(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
  function saveState(target){
@@ -16,7 +16,7 @@
    bikeId=s.bikeId;bikeInputs=s.bikeInputs;leanInputs=s.leanInputs;apparelCategory=s.apparelCategory;shoeSystem=s.shoeSystem;shoeInput=s.shoeInput;clothingStyle=s.clothingStyle;clothingRegion=s.clothingRegion;clothingIndex=s.clothingIndex;waistUnit=s.waistUnit;waistInput=s.waistInput;gloveInput=s.gloveInput;curBase=s.curBase;curQuote=s.curQuote;curAmount=s.curAmount;
    if(["calculator","units","bike","apparel","animals"].includes(s.mode))selectMode(s.mode);
    else render();
-   if(s.target===version||newer(version,s.target))setStatus(msg("更新しました： "+version,"Updated: "+version));
+   if(s.target===version||newer(version,s.target))setStatus(msg("更新しました： ","Updated: ")+version);
    }catch{ /* Malformed or older state never blocks the app. */ }
  }
  function tryReload(){
@@ -38,7 +38,7 @@
      const url=new URL("./version.json",location.href);url.searchParams.set("_",String(Date.now()));
      const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("version");const latest=(await r.json()).version;
      if(typeof latest!=="string"||!/^\d+\.\d+\.\d+$/.test(latest))throw Error("invalid version");
-     if(newer(latest,version)){pending=latest;setStatus(msg("新しいバージョン "+latest+" を検出しました","Version "+latest+" available"));tryReload()}
+     if(newer(latest,version)){pending=latest;setStatus(msg("新しいバージョン ","Version ")+latest+msg(" を検出しました"," available"));tryReload()}
      else{pending=null;try{sessionStorage.removeItem(attemptKey)}catch{}}
    }catch{ /* Offline or temporarily unavailable: keep working. */ }finally{checking=false}
  }

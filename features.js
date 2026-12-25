@@ -6,7 +6,1230 @@ const groupTranslations={"radix":["進数","Number bases","Zahlensysteme","Bases
 const unitWords={"ja":{"N·m":"ニュートンメートル","kgf·m":"キログラム重メートル","kgf·cm":"キログラム重センチメートル","lbf·ft":"ポンド重フィート","lbf·in":"ポンド重インチ","N/mm":"ニュートン毎ミリメートル","N/m":"ニュートン毎メートル","kgf/mm":"キログラム重毎ミリメートル","kgf/cm":"キログラム重毎センチメートル","lbf/in":"ポンド重毎インチ","W":"ワット","kW":"キロワット","PS":"仏馬力","hp":"英馬力","mm²/s":"平方ミリメートル毎秒","cSt":"センチストークス","m²/s":"平方メートル毎秒","St":"ストークス","mPa·s":"ミリパスカル秒","cP":"センチポアズ","Pa·s":"パスカル秒","P":"ポアズ","km/h":"キロメートル毎時","mph":"マイル毎時","m/s":"メートル毎秒","kn":"ノット","cm²":"平方センチメートル","m²":"平方メートル","km²":"平方キロメートル","ft²":"平方フィート","坪 (JP)":"坪","ha":"ヘクタール","acre":"エーカー","°":"度","rad":"ラジアン","cc":"シーシー","in³":"立方インチ","km/L":"キロメートル毎リットル","L/100km":"リットル毎百キロメートル","mpg (US)":"米ガロン毎マイル","mpg (UK)":"英ガロン毎マイル","%":"パーセント","rpm":"回転毎分","h":"時間","Wh":"ワット時","Ah":"アンペア時","V":"ボルト","Pa":"パスカル","kPa":"キロパスカル","MPa":"メガパスカル","bar":"バール","mbar":"ミリバール","hPa":"ヘクトパスカル","atm":"気圧","Torr":"トル","mTorr":"ミリトル","mmHg":"ミリメートル水銀柱","mmH₂O":"ミリメートル水柱","cmH₂O":"センチメートル水柱","inH₂O":"インチ水柱","kgf/cm²":"キログラム重毎平方センチメートル","psi":"ピーエスアイ","ppmv":"ピーピーエム","ppbv":"ピーピービー","vol%":"体積パーセント","mol/mol":"モル毎モル","N":"ニュートン","kN":"キロニュートン","kgf":"キログラム重","lbf":"ポンド重","L/min":"リットル毎分","mL/min":"ミリリットル毎分","L/s":"リットル毎秒","m³/h":"立方メートル毎時","m³/s":"立方メートル毎秒","℃":"度","℉":"華氏 度","K":"ケルビン","mg":"ミリグラム","g":"グラム","kg":"キログラム","µg":"マイクログラム","lb":"ポンド","mm":"ミリメートル","cm":"センチメートル","m":"メートル","km":"キロメートル","in":"インチ","ft":"フィート","yd":"ヤード","mi":"マイル","尺 (JP)":"尺","寸 (JP)":"寸","mL":"ミリリットル","L":"リットル","m³":"立方メートル","gal (US)":"米ガロン","gal (UK)":"英ガロン","qt (US)":"米クォート","qt (UK)":"英クォート","pt (US)":"米パイント","pt (UK)":"英パイント","fl oz (US)":"米液量オンス","fl oz (UK)":"英液量オンス","oz":"オンス","t":"トン"},"en":{"N·m":"newton meters","kgf·m":"kilogram force meters","kgf·cm":"kilogram force centimeters","lbf·ft":"pound force feet","lbf·in":"pound force inches","N/mm":"newtons per millimeter","N/m":"newtons per meter","kgf/mm":"kilogram force per millimeter","kgf/cm":"kilogram force per centimeter","lbf/in":"pound force per inch","W":"watts","kW":"kilowatts","PS":"metric horsepower","hp":"mechanical horsepower","mm²/s":"square millimeters per second","cSt":"centistokes","m²/s":"square meters per second","St":"stokes","mPa·s":"millipascal seconds","cP":"centipoise","Pa·s":"pascal seconds","P":"poise","km/h":"kilometers per hour","mph":"miles per hour","m/s":"meters per second","kn":"knots","cm²":"square centimeters","m²":"square meters","km²":"square kilometers","ft²":"square feet","坪 (JP)":"Japanese tsubo","ha":"hectares","acre":"acres","°":"degrees","rad":"radians","cc":"cubic centimeters","in³":"cubic inches","km/L":"kilometers per liter","L/100km":"liters per hundred kilometers","mpg (US)":"miles per US gallon","mpg (UK)":"miles per imperial gallon","%":"percent","rpm":"revolutions per minute","h":"hours","Wh":"watt hours","Ah":"ampere hours","V":"volts","Pa":"pascals","kPa":"kilopascals","MPa":"megapascals","bar":"bar","mbar":"millibar","hPa":"hectopascals","atm":"atmospheres","Torr":"torr","mTorr":"millitorr","mmHg":"millimeters of mercury","mmH₂O":"millimeters of water","cmH₂O":"centimeters of water","inH₂O":"inches of water","kgf/cm²":"kilogram force per square centimeter","psi":"P S I","ppmv":"parts per million","ppbv":"parts per billion","vol%":"volume percent","mol/mol":"moles per mole","N":"newtons","kN":"kilonewtons","kgf":"kilogram force","lbf":"pound force","L/min":"liters per minute","mL/min":"milliliters per minute","L/s":"liters per second","m³/h":"cubic meters per hour","m³/s":"cubic meters per second","℃":"degrees Celsius","℉":"degrees Fahrenheit","K":"kelvin","mg":"milligrams","g":"grams","kg":"kilograms","µg":"micrograms","lb":"pounds","mm":"millimeters","cm":"centimeters","m":"meters","km":"kilometers","in":"inches","ft":"feet","yd":"yards","mi":"miles","尺 (JP)":"Japanese shaku","寸 (JP)":"Japanese sun","mL":"milliliters","L":"liters","m³":"cubic meters","gal (US)":"US gallons","gal (UK)":"imperial gallons","qt (US)":"US quarts","qt (UK)":"imperial quarts","pt (US)":"US pints","pt (UK)":"imperial pints","fl oz (US)":"US fluid ounces","fl oz (UK)":"imperial fluid ounces","oz":"ounces","t":"metric tonnes"},"de":{"mm":"Millimeter","cm":"Zentimeter","m":"Meter","km":"Kilometer","in":"Zoll","ft":"Fuß","yd":"Yard","mi":"Meilen","尺 (JP)":"japanische Shaku","寸 (JP)":"japanische Sun","mL":"Milliliter","L":"Liter","m³":"Kubikmeter","gal (US)":"US Gallonen","gal (UK)":"britische Gallonen","qt (US)":"US Quart","qt (UK)":"britische Quart","pt (US)":"US Pint","pt (UK)":"britische Pint","fl oz (US)":"US Flüssigunzen","fl oz (UK)":"britische Flüssigunzen","oz":"Unzen","t":"Tonnen","Pa":"Pascal","kPa":"Kilopascal","℃":"Grad Celsius","℉":"Grad Fahrenheit","K":"Kelvin","g":"Gramm","kg":"Kilogramm","mg":"Milligramm","L/min":"Liter pro Minute"},"fr":{"mm":"millimètres","cm":"centimètres","m":"mètres","km":"kilomètres","in":"pouces","ft":"pieds","yd":"yards","mi":"miles","尺 (JP)":"shaku japonais","寸 (JP)":"sun japonais","mL":"millilitres","L":"litres","m³":"mètres cubes","gal (US)":"gallons américains","gal (UK)":"gallons impériaux","qt (US)":"quarts américains","qt (UK)":"quarts impériaux","pt (US)":"pintes américaines","pt (UK)":"pintes impériales","fl oz (US)":"onces liquides américaines","fl oz (UK)":"onces liquides impériales","oz":"onces","t":"tonnes","Pa":"pascals","kPa":"kilopascals","℃":"degrés Celsius","℉":"degrés Fahrenheit","K":"kelvins","g":"grammes","kg":"kilogrammes","mg":"milligrammes","L/min":"litres par minute"},"es":{"mm":"milímetros","cm":"centímetros","m":"metros","km":"kilómetros","in":"pulgadas","ft":"pies","yd":"yardas","mi":"millas","尺 (JP)":"shaku japonés","寸 (JP)":"sun japonés","mL":"mililitros","L":"litros","m³":"metros cúbicos","gal (US)":"galones estadounidenses","gal (UK)":"galones imperiales","qt (US)":"cuartos estadounidenses","qt (UK)":"cuartos imperiales","pt (US)":"pintas estadounidenses","pt (UK)":"pintas imperiales","fl oz (US)":"onzas líquidas estadounidenses","fl oz (UK)":"onzas líquidas imperiales","oz":"onzas","t":"toneladas","Pa":"pascales","kPa":"kilopascales","℃":"grados Celsius","℉":"grados Fahrenheit","K":"kelvin","g":"gramos","kg":"kilogramos","mg":"miligramos","L/min":"litros por minuto"},"it":{"mm":"millimetri","cm":"centimetri","m":"metri","km":"chilometri","in":"pollici","ft":"piedi","yd":"iarde","mi":"miglia","尺 (JP)":"shaku giapponesi","寸 (JP)":"sun giapponesi","mL":"millilitri","L":"litri","m³":"metri cubi","gal (US)":"galloni americani","gal (UK)":"galloni imperiali","qt (US)":"quarti americani","qt (UK)":"quarti imperiali","pt (US)":"pinte americane","pt (UK)":"pinte imperiali","fl oz (US)":"once liquide americane","fl oz (UK)":"once liquide imperiali","oz":"once","t":"tonnellate","Pa":"pascal","kPa":"chilopascal","℃":"gradi Celsius","℉":"gradi Fahrenheit","K":"kelvin","g":"grammi","kg":"chilogrammi","mg":"milligrammi","L/min":"litri al minuto"},"pt":{"mm":"milímetros","cm":"centímetros","m":"metros","km":"quilômetros","in":"polegadas","ft":"pés","yd":"jardas","mi":"milhas","尺 (JP)":"shaku japonês","寸 (JP)":"sun japonês","mL":"mililitros","L":"litros","m³":"metros cúbicos","gal (US)":"galões americanos","gal (UK)":"galões imperiais","qt (US)":"quartos americanos","qt (UK)":"quartos imperiais","pt (US)":"pintas americanas","pt (UK)":"pintas imperiais","fl oz (US)":"onças fluidas americanas","fl oz (UK)":"onças fluidas imperiais","oz":"onças","t":"toneladas","Pa":"pascais","kPa":"quilopascais","℃":"graus Celsius","℉":"graus Fahrenheit","K":"kelvin","g":"gramas","kg":"quilogramas","mg":"miligramas","L/min":"litros por minuto"},"hi":{"mm":"मिलीमीटर","cm":"सेंटीमीटर","m":"मीटर","km":"किलोमीटर","in":"इंच","ft":"फुट","yd":"यार्ड","mi":"मील","尺 (JP)":"जापानी शाकु","寸 (JP)":"जापानी सुन","mL":"मिलीलीटर","L":"लीटर","m³":"घन मीटर","gal (US)":"अमेरिकी गैलन","gal (UK)":"ब्रिटिश गैलन","qt (US)":"अमेरिकी क्वार्ट","qt (UK)":"ब्रिटिश क्वार्ट","pt (US)":"अमेरिकी पाइंट","pt (UK)":"ब्रिटिश पाइंट","fl oz (US)":"अमेरिकी द्रव औंस","fl oz (UK)":"ब्रिटिश द्रव औंस","oz":"औंस","t":"मीट्रिक टन","Pa":"पास्कल","kPa":"किलोपास्कल","℃":"डिग्री सेल्सियस","℉":"डिग्री फ़ारेनहाइट","g":"ग्राम","kg":"किलोग्राम","mg":"मिलीग्राम"},"ko":{"mm":"밀리미터","cm":"센티미터","m":"미터","km":"킬로미터","in":"인치","ft":"피트","yd":"야드","mi":"마일","尺 (JP)":"일본 척","寸 (JP)":"일본 촌","mL":"밀리리터","L":"리터","m³":"세제곱미터","gal (US)":"미국 갤런","gal (UK)":"영국 갤런","qt (US)":"미국 쿼트","qt (UK)":"영국 쿼트","pt (US)":"미국 파인트","pt (UK)":"영국 파인트","fl oz (US)":"미국 액량 온스","fl oz (UK)":"영국 액량 온스","oz":"온스","t":"톤","Pa":"파스칼","kPa":"킬로파스칼","℃":"섭씨","℉":"화씨","K":"켈빈","g":"그램","kg":"킬로그램","mg":"밀리그램","L/min":"분당 리터"},"zh":{"mm":"毫米","cm":"公分","m":"公尺","km":"公里","in":"英吋","ft":"英尺","yd":"碼","mi":"英里","尺 (JP)":"日本尺","寸 (JP)":"日本寸","mL":"毫升","L":"公升","m³":"立方公尺","gal (US)":"美制加侖","gal (UK)":"英制加侖","qt (US)":"美制夸脫","qt (UK)":"英制夸脫","pt (US)":"美制品脫","pt (UK)":"英制品脫","fl oz (US)":"美制液量盎司","fl oz (UK)":"英制液量盎司","oz":"盎司","t":"公噸","Pa":"帕斯卡","kPa":"千帕","℃":"攝氏度","℉":"華氏度","K":"開爾文","g":"克","kg":"公斤","mg":"毫克","L/min":"每分鐘公升"}};
 const langOrder=["ja","en","de","fr","es","it","pt","hi","ko","zh"];
 const tabTranslations={ja:["バイク","服","動物"],en:["Bike","Clothes","Animals"],de:["Motorrad","Kleidung","Tiere"],fr:["Moto","Vêtements","Animaux"],es:["Moto","Ropa","Animales"],it:["Moto","Abiti","Animali"],pt:["Moto","Roupas","Animais"],hi:["बाइक","कपड़े","जानवर"],ko:["바이크","의류","동물"],zh:["機車","服裝","動物"]};
-function tr(j,e){return locale()==="ja"?j:e}
+// Seven UI languages. English phrases are stable lookup keys.
+const uiTranslations={
+ "Currency":["Währung","Devise","Moneda","통화","貨幣"],
+ "Normal": [
+  "Normalfenster",
+  "Fenêtre normale",
+  "Ventana normal",
+  "일반 창",
+  "一般視窗"
+ ],
+ "Compact": [
+  "Kleines Fenster",
+  "Petite fenêtre",
+  "Ventana pequeña",
+  "작은 창",
+  "小視窗"
+ ],
+ "Return to normal window": [
+  "Zum normalen Fenster",
+  "Revenir à la fenêtre normale",
+  "Volver a la ventana normal",
+  "일반 창으로 복귀",
+  "返回一般視窗"
+ ],
+ "Open calculator-sized window": [
+  "Taschenrechnerfenster öffnen",
+  "Ouvrir la petite fenêtre",
+  "Abrir ventana de calculadora",
+  "계산기 크기 창 열기",
+  "開啟計算機大小的視窗"
+ ],
+ "Popup blocked. Check browser settings.": [
+  "Popup blockiert. Browsereinstellungen prüfen.",
+  "Fenêtre bloquée. Vérifiez le navigateur.",
+  "Ventana bloqueada. Revise el navegador.",
+  "팝업이 차단되었습니다. 브라우저 설정을 확인하세요.",
+  "彈出視窗遭封鎖，請檢查瀏覽器設定。"
+ ],
+ "Expression: swipe left or right to move cursor": [
+  "Ausdruck: zum Bewegen des Cursors wischen",
+  "Expression : balayer pour déplacer le curseur",
+  "Expresión: deslice para mover el cursor",
+  "수식: 좌우로 밀어 커서 이동",
+  "算式：左右滑動移動游標"
+ ],
+ "Enable speech": [
+  "Sprachausgabe einschalten",
+  "Activer la voix",
+  "Activar voz",
+  "음성 켜기",
+  "開啟語音"
+ ],
+ "Mute speech": [
+  "Sprachausgabe stummschalten",
+  "Couper la voix",
+  "Silenciar voz",
+  "음성 끄기",
+  "關閉語音"
+ ],
+ "About EsCalc": [
+  "Über EsCalc",
+  "À propos d’EsCalc",
+  "Acerca de EsCalc",
+  "EsCalc 정보",
+  "關於 EsCalc"
+ ],
+ "Close": [
+  "Schließen",
+  "Fermer",
+  "Cerrar",
+  "닫기",
+  "關閉"
+ ],
+ "Calculator accepts up to 11 digits.": [
+  "Rechner akzeptiert bis zu 11 Ziffern.",
+  "La calculatrice accepte jusqu’à 11 chiffres.",
+  "La calculadora admite hasta 11 dígitos.",
+  "계산기는 최대 11자리 정수를 지원합니다.",
+  "計算機支援最多 11 位整數。"
+ ],
+ "Signed integer, 256-bit magnitude; not two’s complement.": [
+  "Vorzeichenbehaftete Ganzzahl, 256 Bit Betrag; kein Zweierkomplement.",
+  "Entier signé, magnitude sur 256 bits ; pas de complément à deux.",
+  "Entero con signo, magnitud de 256 bits; no complemento a dos.",
+  "부호 있는 정수, 256비트 크기. 2의 보수 아님.",
+  "帶符號整數，256 位元大小，非二補數。"
+ ],
+ "Tap an animal to hear its name": [
+  "Tier antippen, um seinen Namen zu hören",
+  "Touchez un animal pour entendre son nom",
+  "Toca un animal para escuchar su nombre",
+  "동물을 누르면 이름을 읽어 줍니다",
+  "點選動物即可聆聽名稱"
+ ],
+ "Japanese shaku and sun use the kanejaku standard.": [
+  "Japanische Shaku und Sun nach Kanejaku.",
+  "Shaku et sun japonais selon le kanejaku.",
+  "Shaku y sun japoneses según el kanejaku.",
+  "일본 척·촌은 가네자쿠 기준입니다.",
+  "日本尺及寸採曲尺標準。"
+ ],
+ "US and UK liquid units are distinct.": [
+  "US- und britische Flüssigkeitsmaße unterscheiden sich.",
+  "Les unités liquides US et britanniques diffèrent.",
+  "Las unidades líquidas de EE. UU. y Reino Unido son distintas.",
+  "미국과 영국의 액량 단위는 다릅니다.",
+  "美制與英制液量單位不同。"
+ ],
+ "Same pressure reference only; does not convert gauge to absolute pressure. Water-column units are conventional.": [
+  "Gleicher Druckbezug; keine Umrechnung von Relativ- in Absolutdruck. Konventionelle Wassersäuleneinheiten.",
+  "Même référence de pression ; pas de conversion relative/absolue. Unités conventionnelles de colonne d’eau.",
+  "Misma referencia; no convierte presión manométrica a absoluta. Unidades convencionales de columna de agua.",
+  "같은 압력 기준만 적용하며 게이지압과 절대압은 변환하지 않습니다. 수주 단위는 관용값입니다.",
+  "僅適用相同壓力基準，不轉換表壓與絕對壓力。水柱單位採慣用值。"
+ ],
+ "Gas volume / mole fractions, not mass concentration.": [
+  "Gasvolumen- oder Molenbruch, keine Massenkonzentration.",
+  "Fractions volumiques ou molaires, pas de concentration massique.",
+  "Fracciones volumétricas o molares, no concentración másica.",
+  "기체 부피비·몰분율이며 질량 농도가 아닙니다.",
+  "氣體體積比或莫耳分率，非質量濃度。"
+ ],
+ "kgf and lbf are force, not mass.": [
+  "kgf und lbf sind Kraft-, keine Masseneinheiten.",
+  "kgf et lbf sont des forces, pas des masses.",
+  "kgf y lbf son fuerzas, no masas.",
+  "kgf와 lbf는 힘의 단위이며 질량 단위가 아닙니다.",
+  "kgf 與 lbf 是力的單位，非質量。"
+ ],
+ "Same gas temperature and pressure; no conversion to standard flow.": [
+  "Gleiche Gastemperatur und gleicher Druck; keine Normvolumenstrom-Umrechnung.",
+  "Même température et pression du gaz ; pas de débit normalisé.",
+  "Misma temperatura y presión del gas; sin caudal normalizado.",
+  "같은 기체 온도·압력 조건이며 표준 유량 변환은 하지 않습니다.",
+  "相同氣體溫度及壓力，不換算標準流量。"
+ ],
+ "Temperature scale conversion.": [
+  "Temperaturskalen umrechnen.",
+  "Conversion d’échelles de température.",
+  "Conversión de escalas de temperatura.",
+  "온도 단위 변환.",
+  "溫標換算。"
+ ],
+ "Mass, not force.": [
+  "Masse, nicht Kraft.",
+  "Masse, pas force.",
+  "Masa, no fuerza.",
+  "질량이며 힘이 아닙니다.",
+  "質量，非力。"
+ ],
+ "Sprockets": [
+  "Kettenräder",
+  "Pignons",
+  "Piñones",
+  "스프로킷",
+  "鏈輪"
+ ],
+ "Old front teeth": [
+  "Zähne vorn alt",
+  "Dents avant initiales",
+  "Dientes delanteros antes",
+  "변경 전 앞쪽 톱니 수",
+  "原前齒數"
+ ],
+ "Old rear teeth": [
+  "Zähne hinten alt",
+  "Dents arrière initiales",
+  "Dientes traseros antes",
+  "변경 전 뒤쪽 톱니 수",
+  "原後齒數"
+ ],
+ "New front teeth": [
+  "Zähne vorn neu",
+  "Dents avant nouvelles",
+  "Dientes delanteros nuevos",
+  "변경 후 앞쪽 톱니 수",
+  "新前齒數"
+ ],
+ "New rear teeth": [
+  "Zähne hinten neu",
+  "Dents arrière nouvelles",
+  "Dientes traseros nuevos",
+  "변경 후 뒤쪽 톱니 수",
+  "新後齒數"
+ ],
+ "Assumes unchanged tire and other ratios.": [
+  "Reifen und übrige Übersetzungen unverändert.",
+  "Pneu et autres rapports inchangés.",
+  "Neumático y demás relaciones sin cambios.",
+  "타이어 및 다른 감속비가 같다고 가정합니다.",
+  "假設輪胎及其他減速比不變。"
+ ],
+ "Tire size": [
+  "Reifengröße",
+  "Dimensions du pneu",
+  "Tamaño de neumático",
+  "타이어 치수",
+  "輪胎尺寸"
+ ],
+ "Old width mm": [
+  "Breite alt mm",
+  "Largeur initiale mm",
+  "Ancho anterior mm",
+  "변경 전 폭 mm",
+  "原寬度 mm"
+ ],
+ "Old aspect %": [
+  "Querschnitt alt %",
+  "Rapport hauteur/largeur initial %",
+  "Perfil anterior %",
+  "변경 전 편평비 %",
+  "原扁平比 %"
+ ],
+ "Old rim inch": [
+  "Felge alt Zoll",
+  "Jante initiale po",
+  "Llanta anterior pulg.",
+  "변경 전 림 인치",
+  "原輪圈英寸"
+ ],
+ "New width mm": [
+  "Breite neu mm",
+  "Nouvelle largeur mm",
+  "Ancho nuevo mm",
+  "변경 후 폭 mm",
+  "新寬度 mm"
+ ],
+ "New aspect %": [
+  "Querschnitt neu %",
+  "Nouveau rapport hauteur/largeur %",
+  "Perfil nuevo %",
+  "변경 후 편평비 %",
+  "新扁平比 %"
+ ],
+ "New rim inch": [
+  "Felge neu Zoll",
+  "Nouvelle jante po",
+  "Llanta nueva pulg.",
+  "변경 후 림 인치",
+  "新輪圈英寸"
+ ],
+ "Nominal dimensions only; not a fitment or speedometer approval.": [
+  "Nur Nennmaße; keine Freigabe für Montage oder Tacho.",
+  "Dimensions nominales ; aucune homologation de montage ou de compteur.",
+  "Solo dimensiones nominales; no garantiza montaje ni velocímetro.",
+  "공칭 치수이며 장착 및 속도계 적합성을 보장하지 않습니다.",
+  "僅名義尺寸，不保證安裝相容性或車速表準確性。"
+ ],
+ "Sag": [
+  "Negativfederweg",
+  "Enfoncement",
+  "Hundimiento",
+  "새그",
+  "下沉量"
+ ],
+ "Unloaded full extension mm": [
+  "Voll ausgefedert mm",
+  "Détente totale mm",
+  "Extensión sin carga mm",
+  "무부하 완전 신장 mm",
+  "無負載全伸長 mm"
+ ],
+ "Bike-only length mm": [
+  "Mit Eigengewicht mm",
+  "Longueur moto seule mm",
+  "Longitud con moto sola mm",
+  "차량 하중 길이 mm",
+  "僅車重長度 mm"
+ ],
+ "Rider-loaded length mm": [
+  "Mit Fahrer mm",
+  "Longueur avec pilote mm",
+  "Longitud con piloto mm",
+  "탑승 하중 길이 mm",
+  "乘員負載長度 mm"
+ ],
+ "Use the same points and direction; consult the manual for targets.": [
+  "Gleiche Messpunkte und Richtung; Sollwerte im Handbuch.",
+  "Mêmes points et direction ; consulter le manuel pour les valeurs cibles.",
+  "Mismos puntos y dirección; consulte el manual para valores objetivo.",
+  "같은 측정점과 방향을 사용하고 목표값은 정비서를 확인하세요.",
+  "使用相同測點及方向，目標值請參閱手冊。"
+ ],
+ "Spring force": [
+  "Federkraft",
+  "Force du ressort",
+  "Fuerza del muelle",
+  "스프링 하중",
+  "彈簧力"
+ ],
+ "Spring rate N/mm": [
+  "Federrate N/mm",
+  "Raideur N/mm",
+  "Rigidez N/mm",
+  "스프링 상수 N/mm",
+  "彈簧剛度 N/mm"
+ ],
+ "Preload mm": [
+  "Vorspannung mm",
+  "Précharge mm",
+  "Precarga mm",
+  "프리로드 mm",
+  "預壓 mm"
+ ],
+ "Additional compression mm": [
+  "Zusätzliche Kompression mm",
+  "Compression supplémentaire mm",
+  "Compresión adicional mm",
+  "추가 압축 mm",
+  "額外壓縮 mm"
+ ],
+ "Linear axial spring load; excludes linkage and friction.": [
+  "Lineare axiale Federkraft; ohne Gestänge und Reibung.",
+  "Charge axiale linéaire ; hors biellettes et frottements.",
+  "Carga axial lineal; sin bieletas ni fricción.",
+  "선형 축방향 하중이며 링크와 마찰은 제외합니다.",
+  "線性軸向彈簧力，不含連桿與摩擦。"
+ ],
+ "Valve shim": [
+  "Ventilplättchen",
+  "Pastille de soupape",
+  "Pastilla de válvula",
+  "밸브 심",
+  "汽門墊片"
+ ],
+ "Old shim thickness mm": [
+  "Plättchendicke alt mm",
+  "Épaisseur initiale mm",
+  "Espesor anterior mm",
+  "기존 심 두께 mm",
+  "原墊片厚度 mm"
+ ],
+ "Specified min clearance mm": [
+  "Soll-Mindestspiel mm",
+  "Jeu min. prescrit mm",
+  "Holgura mín. nominal mm",
+  "규정 최소 간극 mm",
+  "指定最小間隙 mm"
+ ],
+ "Specified max clearance mm": [
+  "Soll-Höchstspiel mm",
+  "Jeu max. prescrit mm",
+  "Holgura máx. nominal mm",
+  "규정 최대 간극 mm",
+  "指定最大間隙 mm"
+ ],
+ "Measured clearance mm": [
+  "Gemessenes Spiel mm",
+  "Jeu mesuré mm",
+  "Holgura medida mm",
+  "실측 간극 mm",
+  "實測間隙 mm"
+ ],
+ "Direct-acting shim calculation only. Follow service manual and remeasure after installation.": [
+  "Nur direkt betätigte Ventile. Werkstatthandbuch befolgen und nach Montage nachmessen.",
+  "Calcul pour pastilles à commande directe. Suivre le manuel et remesurer après montage.",
+  "Solo pastillas de acción directa. Siga el manual y vuelva a medir después del montaje.",
+  "직동식 계산만 해당합니다. 정비서를 따르고 장착 후 재측정하세요.",
+  "僅直動式墊片計算。遵照維修手冊，安裝後重新測量。"
+ ],
+ "Chain elongation": [
+  "Kettenlängung",
+  "Allongement de chaîne",
+  "Alargamiento de cadena",
+  "체인 늘어남",
+  "鏈條伸長"
+ ],
+ "Pitch mm (e.g. 520=15.875)": [
+  "Teilung mm (z. B. 520=15,875)",
+  "Pas mm (ex. 520=15,875)",
+  "Paso mm (p. ej. 520=15,875)",
+  "피치 mm (예: 520=15.875)",
+  "節距 mm（例：520=15.875）"
+ ],
+ "Number of pin intervals": [
+  "Anzahl Bolzenabstände",
+  "Nombre d’intervalles d’axes",
+  "Número de intervalos de pasadores",
+  "핀 간격 수",
+  "銷軸間隔數"
+ ],
+ "Measured length mm": [
+  "Gemessene Länge mm",
+  "Longueur mesurée mm",
+  "Longitud medida mm",
+  "실측 길이 mm",
+  "實測長度 mm"
+ ],
+ "21 pins span 20 intervals. Follow manual for measuring load and wear limit.": [
+  "21 Bolzen ergeben 20 Abstände. Handbuch für Messlast und Verschleißgrenze beachten.",
+  "21 axes délimitent 20 intervalles. Consulter le manuel pour charge et limite d’usure.",
+  "21 pasadores abarcan 20 intervalos. Consulte el manual para carga y límite de desgaste.",
+  "핀 21개는 20구간입니다. 측정 하중과 마모 한계는 정비서를 따르세요.",
+  "21 個銷軸包含 20 個間隔。測量負載及磨耗極限請參閱手冊。"
+ ],
+ "Premix": [
+  "Kraftstoffgemisch",
+  "Mélange carburant",
+  "Premezcla",
+  "혼합 연료",
+  "預混燃油"
+ ],
+ "Gasoline volume L": [
+  "Benzinmenge L",
+  "Volume d’essence L",
+  "Volumen de gasolina L",
+  "휘발유 양 L",
+  "汽油量 L"
+ ],
+ "Gasoline:oil (X:1)": [
+  "Benzin:Öl (X:1)",
+  "Essence:huile (X:1)",
+  "Gasolina:aceite (X:1)",
+  "휘발유:오일 (X:1)",
+  "汽油:機油 (X:1)"
+ ],
+ "Use specified ratio; oil added to the entered gasoline.": [
+  "Vorgeschriebenes Verhältnis verwenden; Öl zur Benzinmenge hinzufügen.",
+  "Respecter le rapport prescrit ; huile ajoutée au volume d’essence saisi.",
+  "Use la proporción especificada; aceite añadido a la gasolina indicada.",
+  "지정 혼합비를 사용하고 입력한 휘발유에 오일을 추가합니다.",
+  "使用指定比例，將機油加入輸入的汽油量。"
+ ],
+ "Displacement": [
+  "Hubraum",
+  "Cylindrée",
+  "Cilindrada",
+  "배기량",
+  "排氣量"
+ ],
+ "Bore mm": [
+  "Bohrung mm",
+  "Alésage mm",
+  "Diámetro mm",
+  "보어 mm",
+  "缸徑 mm"
+ ],
+ "Stroke mm": [
+  "Hub mm",
+  "Course mm",
+  "Carrera mm",
+  "스트로크 mm",
+  "行程 mm"
+ ],
+ "Cylinders": [
+  "Zylinder",
+  "Cylindres",
+  "Cilindros",
+  "실린더 수",
+  "汽缸數"
+ ],
+ "Assumes identical cylinders.": [
+  "Gleiche Zylinder vorausgesetzt.",
+  "Cylindres supposés identiques.",
+  "Supone cilindros idénticos.",
+  "모든 실린더가 같다고 가정합니다.",
+  "假設汽缸相同。"
+ ],
+ "Compression ratio": [
+  "Verdichtungsverhältnis",
+  "Rapport volumétrique",
+  "Relación de compresión",
+  "압축비",
+  "壓縮比"
+ ],
+ "Total TDC clearance cc": [
+  "Restvolumen OT cm³",
+  "Volume résiduel PMH cm³",
+  "Volumen residual PMS cm³",
+  "상사점 잔여 체적 cc",
+  "上止點總餘隙容積 cc"
+ ],
+ "Geometric ratio, not effective compression ratio.": [
+  "Geometrisches, nicht effektives Verdichtungsverhältnis.",
+  "Rapport géométrique, non effectif.",
+  "Relación geométrica, no efectiva.",
+  "기하학적 압축비이며 유효 압축비가 아닙니다.",
+  "幾何壓縮比，非有效壓縮比。"
+ ],
+ "Fuel economy": [
+  "Kraftstoffeffizienz",
+  "Rendement carburant",
+  "Rendimiento de combustible",
+  "연비",
+  "燃油經濟性"
+ ],
+ "Distance km": [
+  "Strecke km",
+  "Distance km",
+  "Distancia km",
+  "거리 km",
+  "距離 km"
+ ],
+ "Fuel used L": [
+  "Verbrauchter Kraftstoff L",
+  "Carburant utilisé L",
+  "Combustible usado L",
+  "사용 연료 L",
+  "耗油量 L"
+ ],
+ "Enter fuel consumed over the measured distance.": [
+  "Verbrauchten Kraftstoff für gemessene Strecke eingeben.",
+  "Saisir le carburant consommé sur la distance mesurée.",
+  "Introduzca el combustible consumido en la distancia medida.",
+  "측정 거리에서 사용한 연료를 입력하세요.",
+  "輸入測量距離內消耗的燃油。"
+ ],
+ "Battery": [
+  "Batterie",
+  "Batterie",
+  "Batería",
+  "배터리",
+  "電池"
+ ],
+ "Nominal voltage V": [
+  "Nennspannung V",
+  "Tension nominale V",
+  "Tensión nominal V",
+  "공칭 전압 V",
+  "額定電壓 V"
+ ],
+ "Capacity Ah": [
+  "Kapazität Ah",
+  "Capacité Ah",
+  "Capacidad Ah",
+  "용량 Ah",
+  "容量 Ah"
+ ],
+ "Load W": [
+  "Last W",
+  "Charge W",
+  "Carga W",
+  "부하 W",
+  "負載 W"
+ ],
+ "Ideal only; excludes discharge characteristics, starting reserve and losses.": [
+  "Idealwert; ohne Entladekennlinie, Startreserve und Verluste.",
+  "Valeur idéale ; hors décharge, réserve de démarrage et pertes.",
+  "Valor ideal; sin características de descarga, reserva de arranque ni pérdidas.",
+  "이론값이며 방전 특성, 시동 예비량 및 손실은 제외합니다.",
+  "理論值，不含放電特性、啟動備用量及損失。"
+ ],
+ "Old ratio": [
+  "Übersetzung alt",
+  "Rapport initial",
+  "Relación anterior",
+  "변경 전 감속비",
+  "原減速比"
+ ],
+ "New ratio": [
+  "Übersetzung neu",
+  "Nouveau rapport",
+  "Relación nueva",
+  "변경 후 감속비",
+  "新減速比"
+ ],
+ "RPM change at same speed": [
+  "Drehzahländerung bei gleicher Geschwindigkeit",
+  "Variation du régime à vitesse constante",
+  "Cambio de RPM a igual velocidad",
+  "같은 속도에서 회전수 변화",
+  "相同車速下轉速變化"
+ ],
+ "Speed change at same RPM": [
+  "Geschwindigkeitsänderung bei gleicher Drehzahl",
+  "Variation de vitesse à régime constant",
+  "Cambio de velocidad a iguales RPM",
+  "같은 회전수에서 속도 변화",
+  "相同轉速下車速變化"
+ ],
+ "Old diameter": [
+  "Durchmesser alt",
+  "Diamètre initial",
+  "Diámetro anterior",
+  "변경 전 외경",
+  "原外徑"
+ ],
+ "New diameter": [
+  "Durchmesser neu",
+  "Nouveau diamètre",
+  "Diámetro nuevo",
+  "변경 후 외경",
+  "新外徑"
+ ],
+ "New circumference": [
+  "Umfang neu",
+  "Nouvelle circonférence",
+  "Circunferencia nueva",
+  "변경 후 둘레",
+  "新周長"
+ ],
+ "Axle height change": [
+  "Änderung Achshöhe",
+  "Variation hauteur d’axe",
+  "Cambio altura de eje",
+  "차축 높이 변화",
+  "車軸高度變化"
+ ],
+ "Circumference change": [
+  "Umfangsänderung",
+  "Variation de circonférence",
+  "Cambio de circunferencia",
+  "둘레 변화",
+  "周長變化"
+ ],
+ "Static sag": [
+  "Statischer Negativfederweg",
+  "Enfoncement statique",
+  "Hundimiento estático",
+  "정적 새그",
+  "靜態下沉量"
+ ],
+ "Rider sag": [
+  "Negativfederweg mit Fahrer",
+  "Enfoncement avec pilote",
+  "Hundimiento con piloto",
+  "탑승 새그",
+  "乘員下沉量"
+ ],
+ "Preload force": [
+  "Vorspannkraft",
+  "Force de précharge",
+  "Fuerza de precarga",
+  "프리로드 하중",
+  "預壓力"
+ ],
+ "Additional force": [
+  "Zusatzkraft",
+  "Force supplémentaire",
+  "Fuerza adicional",
+  "추가 하중",
+  "額外力"
+ ],
+ "Total spring force": [
+  "Gesamtfederkraft",
+  "Force totale du ressort",
+  "Fuerza total del muelle",
+  "총 스프링 하중",
+  "總彈簧力"
+ ],
+ "Shim lower limit": [
+  "Minimale Plättchendicke",
+  "Épaisseur minimale",
+  "Espesor mínimo",
+  "심 두께 하한",
+  "墊片厚度下限"
+ ],
+ "Target shim thickness": [
+  "Soll-Plättchendicke",
+  "Épaisseur cible",
+  "Espesor objetivo",
+  "목표 심 두께",
+  "目標墊片厚度"
+ ],
+ "Shim upper limit": [
+  "Maximale Plättchendicke",
+  "Épaisseur maximale",
+  "Espesor máximo",
+  "심 두께 상한",
+  "墊片厚度上限"
+ ],
+ "Nominal length": [
+  "Nennlänge",
+  "Longueur nominale",
+  "Longitud nominal",
+  "기준 길이",
+  "名義長度"
+ ],
+ "Length change": [
+  "Längenänderung",
+  "Variation de longueur",
+  "Cambio de longitud",
+  "길이 변화",
+  "長度變化"
+ ],
+ "Oil to add": [
+  "Ölzugabe",
+  "Huile à ajouter",
+  "Aceite a añadir",
+  "추가 오일",
+  "添加機油"
+ ],
+ "Displacement per cylinder": [
+  "Hubraum je Zylinder",
+  "Cylindrée par cylindre",
+  "Cilindrada por cilindro",
+  "실린더당 배기량",
+  "單缸排氣量"
+ ],
+ "Total displacement": [
+  "Gesamthubraum",
+  "Cylindrée totale",
+  "Cilindrada total",
+  "총 배기량",
+  "總排氣量"
+ ],
+ "Geometric compression ratio": [
+  "Geometrisches Verdichtungsverhältnis",
+  "Rapport volumétrique géométrique",
+  "Relación de compresión geométrica",
+  "기하학적 압축비",
+  "幾何壓縮比"
+ ],
+ "Fuel consumption": [
+  "Kraftstoffverbrauch",
+  "Consommation de carburant",
+  "Consumo de combustible",
+  "연료 소비율",
+  "燃油消耗率"
+ ],
+ "US fuel economy": [
+  "Verbrauch US",
+  "Rendement US",
+  "Rendimiento EE. UU.",
+  "미국 연비",
+  "美制油耗"
+ ],
+ "UK fuel economy": [
+  "Verbrauch UK",
+  "Rendement UK",
+  "Rendimiento británico",
+  "영국 연비",
+  "英制油耗"
+ ],
+ "Nominal energy": [
+  "Nennenergie",
+  "Énergie nominale",
+  "Energía nominal",
+  "공칭 에너지",
+  "額定能量"
+ ],
+ "Ideal runtime": [
+  "Ideale Laufzeit",
+  "Autonomie idéale",
+  "Autonomía ideal",
+  "이론 사용 시간",
+  "理論使用時間"
+ ],
+ "US men": [
+  "US Herren",
+  "US hommes",
+  "EE. UU. hombre",
+  "미국 남성",
+  "美制男款"
+ ],
+ "US women": [
+  "US Damen",
+  "US femmes",
+  "EE. UU. mujer",
+  "미국 여성",
+  "美制女款"
+ ],
+ "Static lean geometry": [
+  "Statischer Schräglagenwinkel",
+  "Angle d’inclinaison statique",
+  "Ángulo de inclinación estático",
+  "정적 뱅크각",
+  "靜態傾角"
+ ],
+ "Choose calculation": [
+  "Berechnung wählen",
+  "Choisir un calcul",
+  "Elegir cálculo",
+  "계산 항목 선택",
+  "選擇計算項目"
+ ],
+ "Enter measured geometry for Rebel 250 and Tricker. Measure height and lateral offset of the potential contact point from the upright ground-plane pivot.": [
+  "Messwerte für Rebel 250 und Tricker eingeben. Höhe und seitlichen Abstand des möglichen Kontaktpunkts vom Drehpunkt am Boden bei aufrechtem Motorrad messen.",
+  "Saisir les mesures Rebel 250 et Tricker. Mesurer la hauteur et le déport du point de contact potentiel depuis le pivot au sol, moto verticale.",
+  "Introduzca las medidas de Rebel 250 y Tricker. Mida altura y separación lateral del posible contacto desde el pivote en el suelo con la moto vertical.",
+  "Rebel 250과 Tricker의 실측값을 입력하세요. 직립 상태 지면 회전점에서 접촉 예상 부품의 높이와 측면 거리를 측정하세요.",
+  "輸入 Rebel 250 與 Tricker 實測資料。以直立時地面支點為基準，測量可能接觸點的高度及橫向距離。"
+ ],
+ "Rebel 250 height (mm)": [
+  "Rebel 250 Höhe (mm)",
+  "Hauteur Rebel 250 (mm)",
+  "Altura Rebel 250 (mm)",
+  "Rebel 250 높이 (mm)",
+  "Rebel 250 高度 (mm)"
+ ],
+ "Rebel 250 offset (mm)": [
+  "Rebel 250 Abstand (mm)",
+  "Déport Rebel 250 (mm)",
+  "Separación Rebel 250 (mm)",
+  "Rebel 250 횡거리 (mm)",
+  "Rebel 250 橫向距離 (mm)"
+ ],
+ "Tricker height (mm)": [
+  "Tricker Höhe (mm)",
+  "Hauteur Tricker (mm)",
+  "Altura Tricker (mm)",
+  "Tricker 높이 (mm)",
+  "Tricker 高度 (mm)"
+ ],
+ "Tricker offset (mm)": [
+  "Tricker Abstand (mm)",
+  "Déport Tricker (mm)",
+  "Separación Tricker (mm)",
+  "Tricker 횡거리 (mm)",
+  "Tricker 橫向距離 (mm)"
+ ],
+ "Difference (Tricker − Rebel)": [
+  "Differenz (Tricker − Rebel)",
+  "Différence (Tricker − Rebel)",
+  "Diferencia (Tricker − Rebel)",
+  "차이 (Tricker − Rebel)",
+  "差值 (Tricker − Rebel)"
+ ],
+ "Static rigid geometry on a flat plane, not a safe riding angle or manufacturer limit. Tire contact migration, suspension, load, road and part deformation are not included.": [
+  "Statische starre Geometrie auf ebener Fläche, kein sicherer Fahrwinkel oder Herstellergrenzwert. Reifenaufstandspunkt, Federung, Last, Straße und Verformung nicht berücksichtigt.",
+  "Géométrie rigide statique sur plan plat, ni angle de conduite sûr ni limite constructeur. Déplacement du contact du pneu, suspension, charge, route et déformations exclus.",
+  "Geometría rígida estática sobre plano, no ángulo seguro ni límite del fabricante. No incluye desplazamiento del contacto del neumático, suspensión, carga, vía ni deformación.",
+  "평면 강체의 정적 계산이며 안전 주행각이나 제조사 한계가 아닙니다. 타이어 접점 이동, 서스펜션, 하중, 노면 및 변형은 제외합니다.",
+  "平面剛體靜態計算，非安全騎乘角或原廠極限。不含輪胎接觸點移動、懸吊、負載、路況及變形。"
+ ],
+ "Enter valid values": [
+  "Gültige Werte eingeben",
+  "Saisir des valeurs valides",
+  "Introduzca valores válidos",
+  "유효한 값을 입력하세요",
+  "請輸入有效數值"
+ ],
+ "Use example": [
+  "Beispiel verwenden",
+  "Utiliser l’exemple",
+  "Usar ejemplo",
+  "예시 사용",
+  "使用範例"
+ ],
+ "Reference calculations only. Follow the vehicle manufacturer’s service instructions.": [
+  "Nur Richtwerte. Wartungsvorgaben des Herstellers befolgen.",
+  "Calculs indicatifs. Suivre les consignes d’entretien du constructeur.",
+  "Cálculos orientativos. Siga las instrucciones de servicio del fabricante.",
+  "참고 계산이며 제조사 정비 지침을 따르세요.",
+  "僅供參考，請遵循車輛原廠維修指示。"
+ ],
+ "Clothes": [
+  "Kleidung",
+  "Vêtements",
+  "Ropa",
+  "의류",
+  "服裝"
+ ],
+ "Size system": [
+  "Größensystem",
+  "Système de tailles",
+  "Sistema de tallas",
+  "사이즈 체계",
+  "尺寸系統"
+ ],
+ "Enter a value in the supported adult range.": [
+  "Wert im Erwachsenengrößenbereich eingeben.",
+  "Saisir une valeur dans la plage adulte.",
+  "Introduzca un valor del rango adulto.",
+  "지원되는 성인 범위의 값을 입력하세요.",
+  "請輸入支援的成人尺寸範圍。"
+ ],
+ "Approx. foot length": [
+  "Ca. Fußlänge",
+  "Longueur de pied approx.",
+  "Longitud de pie aprox.",
+  "대략적인 발 길이",
+  "約略足長"
+ ],
+ "Adult reference (200–350 mm). Width, lasts and brand sizing vary.": [
+  "Erwachsenenrichtwert (200–350 mm). Breite, Leisten und Marken variieren.",
+  "Référence adulte (200–350 mm). Largeur, forme et tailles varient.",
+  "Referencia adulto (200–350 mm). Anchura, hormas y marcas varían.",
+  "성인 참고값 (200–350 mm). 폭, 신발 형태 및 브랜드에 따라 다릅니다.",
+  "成人參考值 (200–350 mm)。寬度、鞋楦與品牌尺寸各異。"
+ ],
+ "Men: tops / jackets": [
+  "Herren: Oberteile / Jacken",
+  "Hommes : hauts / vestes",
+  "Hombre: prendas superiores / chaquetas",
+  "남성 상의/재킷",
+  "男款上衣／外套"
+ ],
+ "Women: tops / dresses": [
+  "Damen: Oberteile / Kleider",
+  "Femmes : hauts / robes",
+  "Mujer: prendas superiores / vestidos",
+  "여성 상의/원피스",
+  "女款上衣／洋裝"
+ ],
+ "Trousers: waist measurement": [
+  "Hosen: Taillenumfang",
+  "Pantalons : tour de taille",
+  "Pantalones: cintura",
+  "바지: 허리둘레",
+  "長褲：腰圍"
+ ],
+ "Garment type": [
+  "Kleidungsart",
+  "Type de vêtement",
+  "Tipo de prenda",
+  "의류 종류",
+  "服裝類型"
+ ],
+ "Input unit": [
+  "Eingabeeinheit",
+  "Unité de saisie",
+  "Unidad de entrada",
+  "입력 단위",
+  "輸入單位"
+ ],
+ "Waist measurement": [
+  "Taillenumfang",
+  "Tour de taille",
+  "Contorno de cintura",
+  "허리둘레 실측",
+  "實測腰圍"
+ ],
+ "Body measurements only. Check brand size chart.": [
+  "Nur Körpermaße. Größentabelle der Marke prüfen.",
+  "Mesures corporelles seulement. Vérifier le guide de la marque.",
+  "Solo medidas corporales. Consulte la tabla de la marca.",
+  "신체 치수만 해당합니다. 브랜드 표를 확인하세요.",
+  "僅身體尺寸，請查閱品牌尺寸表。"
+ ],
+ "Region": [
+  "Region",
+  "Région",
+  "Región",
+  "지역",
+  "地區"
+ ],
+ "Size": [
+  "Größe",
+  "Taille",
+  "Talla",
+  "사이즈",
+  "尺寸"
+ ],
+ "Approximate reference. German, French and Italian labels may differ. Check manufacturer measurements.": [
+  "Ungefährer Richtwert. Deutsche, französische und italienische Größen können abweichen. Herstellermaße prüfen.",
+  "Référence approximative. Les tailles allemandes, françaises et italiennes peuvent différer. Vérifier les mesures du fabricant.",
+  "Referencia aproximada. Las tallas alemanas, francesas e italianas pueden variar. Consulte las medidas del fabricante.",
+  "대략적인 참고값입니다. 독일, 프랑스, 이탈리아 표기가 다를 수 있으니 제조사 치수를 확인하세요.",
+  "約略參考值，德國、法國及義大利尺寸標示可能不同，請確認廠商尺寸。"
+ ],
+ "Hand circumference (mm)": [
+  "Handumfang (mm)",
+  "Tour de main (mm)",
+  "Contorno de mano (mm)",
+  "손둘레 (mm)",
+  "手圍 (mm)"
+ ],
+ "Middle finger length (mm)": [
+  "Mittelfingerlänge (mm)",
+  "Longueur du majeur (mm)",
+  "Longitud del dedo medio (mm)",
+  "중지 길이 (mm)",
+  "中指長度 (mm)"
+ ],
+ "Hand length (mm, optional)": [
+  "Handlänge (mm, optional)",
+  "Longueur de main (mm, facultatif)",
+  "Longitud de mano (mm, opcional)",
+  "손 길이 (mm, 선택)",
+  "手長 (mm，選填)"
+ ],
+ "Chart middle finger length (mm, optional)": [
+  "Mittelfinger laut Tabelle (mm, optional)",
+  "Majeur selon tableau (mm, facultatif)",
+  "Dedo medio según tabla (mm, opcional)",
+  "제조사 표 중지 길이 (mm, 선택)",
+  "廠商表中指長 (mm，選填)"
+ ],
+ "Wrap around the hand excluding thumb, about 20 mm toward fingers from thumb-index web.": [
+  "Ohne Daumen messen, etwa 20 mm von der Daumen-Zeigefinger-Falte zu den Fingern.",
+  "Mesurer sans le pouce, à environ 20 mm vers les doigts depuis la commissure pouce-index.",
+  "Rodee la mano sin el pulgar, unos 20 mm hacia los dedos desde la unión pulgar-índice.",
+  "엄지를 제외하고 엄지와 검지 사이에서 손가락 방향으로 약 20 mm 위치를 둘러 측정하세요.",
+  "排除拇指，在拇指與食指虎口向指尖約 20 mm 處環繞測量。"
+ ],
+ "Measure from finger base crease to tip.": [
+  "Von der Fingergrundfalte bis zur Spitze messen.",
+  "Mesurer du pli à la base du doigt jusqu’à l’extrémité.",
+  "Mida del pliegue de la base del dedo a la punta.",
+  "손가락 뿌리 주름부터 끝까지 측정하세요.",
+  "從指根掌側皺褶量至指尖。"
+ ],
+ "From wrist crease to fingertip.": [
+  "Von der Handgelenksfalte bis zur Fingerspitze.",
+  "Du pli du poignet au bout du doigt.",
+  "Del pliegue de la muñeca a la punta del dedo.",
+  "손목 주름부터 손가락 끝까지.",
+  "從手腕皺褶至指尖。"
+ ],
+ "Recommended hand measurement, not outside glove length.": [
+  "Empfohlenes Handmaß, nicht Handschuhlänge außen.",
+  "Mesure de main recommandée, pas la longueur extérieure du gant.",
+  "Medida recomendada de mano, no longitud externa del guante.",
+  "권장 손 치수이며 장갑 외부 길이가 아닙니다.",
+  "建議手部尺寸，非手套外部長度。"
+ ],
+ "Check measurements and units (mm).": [
+  "Maße und Einheiten (mm) prüfen.",
+  "Vérifier les mesures et unités (mm).",
+  "Compruebe medidas y unidades (mm).",
+  "측정값과 단위 (mm)를 확인하세요.",
+  "請確認測量值及單位 (mm)。"
+ ],
+ "Hand circumference": [
+  "Handumfang",
+  "Tour de main",
+  "Contorno de mano",
+  "손둘레",
+  "手圍"
+ ],
+ "Nominal glove size": [
+  "Handschuh-Nenngröße",
+  "Taille nominale de gant",
+  "Talla nominal de guante",
+  "장갑 기준 사이즈",
+  "手套名義尺寸"
+ ],
+ "Example letter size": [
+  "Beispiel Buchstabengröße",
+  "Taille lettre indicative",
+  "Talla letra de ejemplo",
+  "문자 사이즈 예시",
+  "字母尺寸範例"
+ ],
+ "Reference hand length": [
+  "Referenz-Handlänge",
+  "Longueur de main de référence",
+  "Longitud de mano de referencia",
+  "기준 손 길이",
+  "參考手長"
+ ],
+ "Hand length vs. reference": [
+  "Handlänge ggü. Referenz",
+  "Longueur par rapport à la référence",
+  "Longitud frente a referencia",
+  "기준 손 길이와 차이",
+  "手長與參考值差異"
+ ],
+ "Longer hand: compare long-finger models.": [
+  "Lange Hand: Langfingermodelle vergleichen.",
+  "Main longue : comparer les modèles à doigts longs.",
+  "Mano larga: compare modelos de dedos largos.",
+  "손이 긴 편: 긴 손가락 모델도 비교하세요.",
+  "手長較長，可比較長指款。"
+ ],
+ "Shorter hand: compare short-finger models.": [
+  "Kurze Hand: Kurzfingermodelle vergleichen.",
+  "Main courte : comparer les modèles à doigts courts.",
+  "Mano corta: compare modelos de dedos cortos.",
+  "손이 짧은 편: 짧은 손가락 모델도 비교하세요.",
+  "手長較短，可比較短指款。"
+ ],
+ "Hand length near reference.": [
+  "Handlänge nahe Referenz.",
+  "Longueur proche de la référence.",
+  "Longitud cercana a referencia.",
+  "손 길이가 기준값에 가깝습니다.",
+  "手長接近參考值。"
+ ],
+ "Middle finger": [
+  "Mittelfinger",
+  "Majeur",
+  "Dedo medio",
+  "중지",
+  "中指"
+ ],
+ "Finger / hand": [
+  "Finger / Hand",
+  "Doigt / main",
+  "Dedo / mano",
+  "손가락 / 손",
+  "手指／手長"
+ ],
+ "Approx. palm length": [
+  "Ca. Handflächenlänge",
+  "Longueur de paume approx.",
+  "Longitud de palma aprox.",
+  "대략적인 손바닥 길이",
+  "約略掌長"
+ ],
+ "Your finger − chart": [
+  "Finger − Tabelle",
+  "Doigt − tableau",
+  "Dedo − tabla",
+  "실측 손가락 − 표",
+  "實測指長 − 表值"
+ ],
+ "ISO 21420 reference dimensions do not standardize finger length. Verify grip and lever operation when trying on riding gloves.": [
+  "ISO 21420 standardisiert keine Fingerlänge. Bei Motorradhandschuhen Griff und Hebelbetätigung prüfen.",
+  "ISO 21420 ne normalise pas la longueur des doigts. Vérifier la prise et les leviers lors de l’essayage de gants moto.",
+  "ISO 21420 no normaliza la longitud del dedo. Compruebe agarre y mandos al probar guantes de moto.",
+  "ISO 21420은 손가락 길이를 표준화하지 않습니다. 바이크 장갑 착용 시 그립과 레버 조작을 확인하세요.",
+  "ISO 21420 未標準化指長。試戴騎乘手套時請確認握持與拉桿操作。"
+ ],
+ "Frankfurter reference rates, not retail/live prices. Only currency codes are requested; fees excluded.": [
+  "Frankfurter-Referenzkurse, keine Live- oder Endkundenpreise. Nur Währungscodes angefragt; ohne Gebühren.",
+  "Taux de référence Frankfurter, pas de cours en direct ni de détail. Seuls les codes devises sont envoyés ; frais exclus.",
+  "Tipos de referencia Frankfurter, no precios en tiempo real ni minoristas. Solo se solicitan códigos; sin comisiones.",
+  "Frankfurter 참고 환율이며 실시간·소매 환율이 아닙니다. 통화 코드만 요청하고 수수료는 제외합니다.",
+  "Frankfurter 參考匯率，非即時或零售價格。僅請求貨幣代碼，不含費用。"
+ ],
+ "From": [
+  "Von",
+  "De",
+  "De",
+  "변환 전",
+  "來源"
+ ],
+ "Amount": [
+  "Betrag",
+  "Montant",
+  "Importe",
+  "금액",
+  "金額"
+ ],
+ "Swap": [
+  "Tauschen",
+  "Inverser",
+  "Intercambiar",
+  "교환",
+  "對調"
+ ],
+ "Refresh": [
+  "Aktualisieren",
+  "Actualiser",
+  "Actualizar",
+  "갱신",
+  "更新"
+ ],
+ "To": [
+  "Nach",
+  "Vers",
+  "A",
+  "변환 후",
+  "目標"
+ ],
+ "Same currency": [
+  "Gleiche Währung",
+  "Même devise",
+  "Misma moneda",
+  "같은 통화",
+  "相同貨幣"
+ ],
+ "Rate date": [
+  "Kursdatum",
+  "Date du taux",
+  "Fecha del tipo",
+  "환율 기준일",
+  "匯率日期"
+ ],
+ "Enter a valid amount.": [
+  "Gültigen Betrag eingeben.",
+  "Saisir un montant valide.",
+  "Introduzca un importe válido.",
+  "유효한 금액을 입력하세요.",
+  "請輸入有效金額。"
+ ],
+ "Getting reference rate…": [
+  "Referenzkurs wird abgerufen…",
+  "Récupération du taux…",
+  "Obteniendo tipo de referencia…",
+  "참고 환율 가져오는 중…",
+  "正在取得參考匯率…"
+ ],
+ "Update failed. Showing stored rate.": [
+  "Aktualisierung fehlgeschlagen. Gespeicherter Kurs.",
+  "Échec de l’actualisation. Taux mémorisé affiché.",
+  "Error al actualizar. Mostrando tipo guardado.",
+  "갱신 실패. 저장된 환율을 표시합니다.",
+  "更新失敗，顯示已儲存匯率。"
+ ],
+ "Rate unavailable. Check connection and refresh.": [
+  "Kurs nicht verfügbar. Verbindung prüfen und aktualisieren.",
+  "Taux indisponible. Vérifier la connexion et actualiser.",
+  "Tipo no disponible. Revise conexión y actualice.",
+  "환율을 가져올 수 없습니다. 연결을 확인하고 갱신하세요.",
+  "無法取得匯率，請檢查連線並更新。"
+ ],
+ "Updated: ": [
+  "Aktualisiert: ",
+  "Mis à jour : ",
+  "Actualizado: ",
+  "업데이트 완료: ",
+  "已更新："
+ ],
+ "Update pending: waiting for deployment": [
+  "Update ausstehend: Bereitstellung abwarten",
+  "Mise à jour en attente du déploiement",
+  "Actualización pendiente del despliegue",
+  "배포 대기 중",
+  "等待部署更新"
+ ],
+ "Update available. Reopen to update without losing input.": [
+  "Update verfügbar. Zum Erhalt der Eingaben neu öffnen.",
+  "Mise à jour disponible. Rouvrir pour conserver la saisie.",
+  "Actualización disponible. Vuelva a abrir para conservar la entrada.",
+  "업데이트가 있습니다. 입력을 유지하려면 다시 여세요.",
+  "有可用更新，請重新開啟以保留輸入。"
+ ],
+ "Updating…": [
+  "Wird aktualisiert…",
+  "Mise à jour…",
+  "Actualizando…",
+  "업데이트 중…",
+  "更新中…"
+ ],
+ "Version ": [
+  "Version ",
+  "Version ",
+  "Versión ",
+  "버전 ",
+  "版本 "
+ ],
+ " available": [
+  " verfügbar",
+  " disponible",
+  " disponible",
+  " 사용 가능",
+  " 可用"
+ ]
+};
+const uiLanguageIndex={de:0,fr:1,es:2,ko:3,zh:4};
+function tr(j,e){const l=locale();if(l==="ja")return j;if(l==="en")return e;return uiTranslations[e]?.[uiLanguageIndex[l]]??e}
 function groupText(id,fallback){const row=groupTranslations[id];return row?.[Math.max(0,langOrder.indexOf(locale()))]||fallback}
 function spokenQuantity(value,unit){const u=unitWords[locale()]?.[unit]||unitWords.en?.[unit]||unit;return numeral(String(value).replace(",","."))+" "+u}
 function retroValue(v,value){const str=value.replaceAll("−","-");if(!retro||[...str].some(c=>!glyphs[c]))return false;const canvas=document.createElement("canvas");const cells=[...str];let x=0;const dots=[];cells.forEach((c,i)=>{const offset=c==="."||c===","?2:0;const width=offset?4:8;for(let y=0;y<16;y++)for(let k=offset;k<offset+width;k++)if(glyphs[c][y]&(1<<(7-k)))dots.push([x+k-offset,y]);x+=width+(i+1<cells.length&&/\d/.test(c)&&/\d/.test(cells[i+1])?.5:0)});const scale=Math.max(1,Math.min(4,(v.clientWidth||320)/Math.max(x,1),(v.clientHeight||64)/16));const dpr=window.devicePixelRatio||1;canvas.width=Math.ceil(x*scale*dpr);canvas.height=Math.ceil(16*scale*dpr);canvas.style.width=x*scale+"px";canvas.style.height=16*scale+"px";const ctx=canvas.getContext("2d");if(!ctx)return false;ctx.fillStyle="#202020";for(const [a,b] of dots){const s=scale*dpr;ctx.fillRect(Math.round(a*s),Math.round(b*s),Math.max(1,Math.round((a+1)*s)-Math.round(a*s)),Math.max(1,Math.round((b+1)*s)-Math.round(b*s)))}v.replaceChildren(canvas);v.setAttribute("aria-label",value);return true}
@@ -50,7 +1273,7 @@ function renderApparel(){const p=$("apparel");p.replaceChildren();const tabs=el(
  if(apparelCategory==="clothing"){const styles=[tr("男性・トップス／ジャケット","Men: tops / jackets"),tr("女性・トップス／ワンピース","Women: tops / dresses"),tr("ズボン・ウエスト実寸","Trousers: waist measurement")];picker(p,tr("服の種類","Garment type"),styles.map((l,i)=>[i,l]),clothingStyle,x=>{clothingStyle=+x;clothingIndex=1;renderApparel()});const out=el("div","results");if(clothingStyle===2){picker(p,tr("入力単位","Input unit"),[[0,"cm"],[1,"inch"]],waistUnit,x=>{const v=parseNum(waistInput),next=+x;if(v!==null&&v>0&&next!==waistUnit)waistInput=num(next===0?v*2.54:v/2.54);waistUnit=next;renderApparel()});inputBox(p,tr("ウエスト実寸","Waist measurement"),waistInput,"80",x=>{waistInput=x;refresh()});function refresh(){out.replaceChildren();const v=parseNum(waistInput);if(v===null||v<=0)return;const cm=waistUnit===0?v:v*2.54;result(out,"cm",num(cm));result(out,"inch (W)",num(cm/2.54))}p.append(out);refresh();note(p,tr("実寸換算のみ。ブランドごとのサイズ表を確認してください。","Body measurements only. Check brand size chart."));return}
  const regions=["JP","US","UK","EU (DE)","FR","IT"],rows=clothingRows(clothingStyle===1);picker(p,tr("換算元の地域","Region"),regions.map((l,i)=>[i,l]),clothingRegion,x=>{clothingRegion=+x;renderApparel()});picker(p,tr("サイズ","Size"),rows.map((r,i)=>[i,r[clothingRegion]]),clothingIndex,x=>{clothingIndex=+x;renderApparel();speech(rows[clothingIndex][clothingRegion])});rows[clothingIndex].forEach((x,i)=>result(out,regions[i],x,"",regions[i]+" "+x));p.append(out);note(p,tr("一般的なサイズ表の参考換算です。ドイツ・フランス・イタリアの番号は異なる場合があります。購入時はメーカーの実寸表を確認。","Approximate reference. German, French and Italian labels may differ. Check manufacturer measurements."));return}
  const labels=[tr("手囲い (mm)","Hand circumference (mm)"),tr("中指長 (mm)","Middle finger length (mm)"),tr("手長 (mm・任意)","Hand length (mm, optional)"),tr("メーカー指定の中指長 (mm・任意)","Chart middle finger length (mm, optional)")];const hints=[tr("親指を除き、親指と人差し指の股から指先方向へ約20 mmの位置を一周。","Wrap around the hand excluding thumb, about 20 mm toward fingers from thumb-index web."),tr("掌側の中指の付け根のしわから指先まで。","Measure from finger base crease to tip."),tr("手首のしわから中指の先端まで。","From wrist crease to fingertip."),tr("手の寸法を入力。製品外寸ではありません。","Recommended hand measurement, not outside glove length.")];const out=el("div","results");labels.forEach((l,i)=>inputBox(p,l,gloveInput[i],["203","90","190","85"][i],x=>{gloveInput[i]=x;refresh()},hints[i]));function refresh(){out.replaceChildren();const values=gloveInput.map(parseNum),ranges=[[100,350],[30,150],[100,300],[30,150]];const bad=values.some((v,i)=>gloveInput[i].trim()&&(v===null||v<ranges[i][0]||v>ranges[i][1]));const [g,f,h,target]=values;if(bad||f!==null&&h!==null&&f>=h){note(out,tr("測定値または単位 (mm) を確認してください。","Check measurements and units (mm)."));return}const a=gloveRef(g,h,f);if(a){result(out,tr("手囲い","Hand circumference"),num(g/25.4),"in");result(out,tr("グローブ番号の目安","Nominal glove size"),num(a.nominal));const l={6:"XS",7:"S",8:"M",9:"L",10:"XL",11:"XXL"},i=Math.floor(a.nominal),ls=a.nominal===i?l[i]:l[i]&&l[i+1]?l[i]+" / "+l[i+1]:null;if(ls)result(out,tr("文字サイズ (メーカー例)","Example letter size"),ls);if(a.ref!==null)result(out,tr("基準手長","Reference hand length"),num(a.ref,1),"mm");if(a.delta!==null){result(out,tr("基準手長との差","Hand length vs. reference"),num(a.delta,1),"mm");note(out,a.delta>=5?tr("手長が長め：Long fingerタイプも比較してください。","Longer hand: compare long-finger models."):a.delta<=-5?tr("手長が短め：Short fingerタイプも比較してください。","Shorter hand: compare short-finger models."):tr("手長は参考値に近いです。","Hand length near reference."))}}if(f!==null)result(out,tr("中指長","Middle finger"),num(f/25.4),"in");if(f!==null&&h!==null){result(out,tr("中指長 / 手長","Finger / hand"),num(100*f/h,1),"%");result(out,tr("掌長の目安","Approx. palm length"),num(h-f,1),"mm")}if(f!==null&&target!==null)result(out,tr("実測 − メーカー表","Your finger − chart"),num(f-target,1),"mm")}p.append(out);refresh();note(p,tr("ISO 21420の手長・手囲い参考値は中指長の規格ではありません。バイク用は試着し握りやレバー操作を確認してください。","ISO 21420 reference dimensions do not standardize finger length. Verify grip and lever operation when trying on riding gloves."))}
-function renderAnimals(){const p=$("animals");p.replaceChildren();note(p,({ja:"どうぶつをタップすると、その国の言葉でしゃべります",fr:"Touchez un animal pour entendre son nom",es:"Toca un animal para escuchar su nombre"})[locale()]||"Tap an animal to hear its name");const grid=el("div","animal-grid"),langs=["ja","en","fr","es","de","it","pt","hi","ko","zh"];const i=Math.max(0,langs.indexOf(locale()))+1;for(const a of animalWords){const b=el("button","animal-card");b.append(el("span","animal-emoji",a[0]),el("span","animal-word",a[i]));b.onclick=()=>speech(a[i]);grid.append(b)}p.append(grid)}
+function renderAnimals(){const p=$("animals");p.replaceChildren();note(p,tr("どうぶつをタップすると、その国の言葉でしゃべります","Tap an animal to hear its name"));const grid=el("div","animal-grid"),langs=["ja","en","fr","es","de","it","pt","hi","ko","zh"];const i=Math.max(0,langs.indexOf(locale()))+1;for(const a of animalWords){const b=el("button","animal-card");b.append(el("span","animal-emoji",a[0]),el("span","animal-word",a[i]));b.onclick=()=>speech(a[i]);grid.append(b)}p.append(grid)}
 const currencies="JPY USD EUR GBP CHF CAD AUD NZD CNY TWD HKD KRW INR THB PHP IDR MYR VND SGD BRL PEN BOB CLP COP MXN ARS XOF XAF GNF SLE LRD ZAR AED SAR TRY PLN CZK SEK NOK DKK UAH".split(" ");
 let curBase="JPY",curQuote="USD",curAmount="100",curToken=0,curController=null,curResult=null;
 function curName(c){try{return new Intl.DisplayNames([lang],{type:"currency"}).of(c)||c}catch{return c}}
