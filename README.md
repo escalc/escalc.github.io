@@ -1,12 +1,12 @@
 # EsCalc Web
 Multilingual voice calculator and unit converter. Open https://escalc.github.io/ without registration or ads.
 
-## Web v0.1.0
+## Web v0.2.0 (and v0.1.0 calculator)
 Port of the calculator and physical-unit conversion from the Android project. Six-row keypad, M/MC, undo, caret movement, history, square root, right-associative power, localized speech using Web Speech API, retro/modern display using the original snail control, keyboard entry, 16 physical conversion groups, BIN/DEC/HEX (signed 256-bit integers), ASCII 0–127. Calculator uses BigInt-based decimal operations rounded to 11 significant digits; square roots and fractional powers use approximate JavaScript math. PWA manifest and offline cache included. Voices, regional availability, and device installation depend on browser/OS.
 
 Tap a result/history row to speak; tap the pencil to restore a historical expression. No account, analytics or external API required for the current functions. Language, display style, speech setting stored locally. Calculations and history are in memory.
 
-Not yet migrated: motorcycle tools, apparel, animals, currency rates, exact Android bitmap font, complete localized unit names. Browser/device speech and offline install need live verification.
+v0.2.0 adds all 11 Android motorcycle reference calculators, a static geometry comparison requiring user measurements (not safe riding angles), clothing/shoe/glove reference sizing, 18 spoken animal cards, currency reference conversion via Frankfurter v2 (currency codes only, dated cached rates), existing original approximate bitmap digits, and localized unit names. New advanced forms follow the Android Japanese/English fallback. Device speech, API connectivity and offline installation still require live verification.
 
 ## Publish
 Settings → Pages → Deploy from a branch → main → / (root) → Save.
