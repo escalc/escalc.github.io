@@ -10,3 +10,6 @@ v0.2.0 adds all 11 Android motorcycle reference calculators, a static geometry c
 
 ## Publish
 Settings → Pages → Deploy from a branch → main → / (root) → Save.
+
+## Automatic updates (v0.2.2)
+Checks version.json at startup, foreground resume, reconnection, and every 60 seconds while visible. Reload after 4 seconds idle, preserving current calculation and screen data in sessionStorage. Service worker precaches versioned shell and applies updates automatically; version.json is always network-only. On future releases bump the HTML version, versioned script URLs, service-worker VERSION, and version.json together. Browser/PWA update behavior needs device verification.
