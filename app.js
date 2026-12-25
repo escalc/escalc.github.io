@@ -40,15 +40,16 @@ function moveCaret(index){
 
 const desktopPointer=window.matchMedia("(hover: hover) and (pointer: fine)");
 let desktopScale=1;
-function desktopFitFor(width,height){
- const fill=width<=640||location.hash==="#compact";
- const scale=Math.max(.1,Math.min(1,(width-(fill?0:14))/390,(height-(fill?0:14))/780));
- return {fill,scale,width:fill?width/scale:390,height:fill?height/scale:780};
+function desktopFitFor(width,height,compact=false){
+ const inset=compact?0:14;
+ const scale=Math.max(.1,Math.min(1,(width-inset)/390,(height-inset)/780));
+ return {scale,width:390,height:780};
 }
 function openCompact(){
- const availableHeight=screen.availHeight||window.innerHeight;
- const height=Math.max(280,Math.min(780,availableHeight-100));
- const width=Math.round(height/2);
+ // Preserve the existing calculator's aspect ratio and its displayed size.
+ const fit=desktopFitFor(window.innerWidth,window.innerHeight,location.hash==="#compact");
+ const width=Math.round(fit.width*fit.scale);
+ const height=Math.round(fit.height*fit.scale);
  const url=new URL(location.href);url.hash="compact";
  const popup=window.open(url.href,"escalc-compact","popup=yes,width="+width+",height="+height+",resizable=yes,scrollbars=yes");
  $("compact-status").textContent=popup?"":(locale()==="ja"?"小窓がブロックされました。ブラウザのポップアップ設定を確認してください。":"Popup blocked. Check browser settings.");
@@ -59,9 +60,10 @@ function fitDesktop(){
  const pc=!mobile&&(desktopPointer.matches||/Windows NT|Macintosh|X11|CrOS|Linux x86/i.test(navigator.userAgent));
  document.body.classList.toggle("desktop-layout",pc);
  document.body.classList.toggle("desktop-transform",pc&&!(window.CSS?.supports?.("zoom","1")));
- const fit=pc?desktopFitFor(window.innerWidth,window.innerHeight):{fill:false,scale:1,width:390,height:780};
+ const compact=pc&&location.hash==="#compact";
+ const fit=pc?desktopFitFor(window.innerWidth,window.innerHeight,compact):{scale:1,width:390,height:780};
  desktopScale=fit.scale;
- document.body.classList.toggle("desktop-fill",pc&&fit.fill);
+ document.body.classList.toggle("desktop-compact",compact);
  document.body.style.setProperty("--desktop-scale",String(desktopScale));
  document.body.style.setProperty("--desktop-width",fit.width+"px");
  document.body.style.setProperty("--desktop-height",fit.height+"px");
@@ -167,7 +169,7 @@ function asciiChar(n){return n<32?asciiNames[n]:n===32?"SPACE":n===127?"DEL":Str
 function fillAscii(){const refs=[];function values(){return [asciiChar(asciiCode),asciiCode.toString(2).padStart(8,"0"),String(asciiCode),asciiCode.toString(16).toUpperCase().padStart(2,"0")]}function refresh(i,x){try{let n;if(i===0){const a=x.value;n=a.length===1?a.charCodeAt(0):a.toUpperCase()==="SPACE"?32:a.toUpperCase()==="DEL"?127:asciiNames.indexOf(a.toUpperCase())}else n=Number(parseRadix(x.value,[0,2,10,16][i]));if(!Number.isInteger(n)||n<0||n>127)throw Error();asciiCode=n;const v=values();refs.forEach((r,j)=>{if(j!==i)r.value=v[j]})}catch{refs.forEach((r,j)=>{if(j!==i)r.value=""})}}["ASCII","BIN","DEC","HEX"].forEach((l,i)=>refs.push(field(l,values()[i],x=>refresh(i,x),false)));$("unit-note").textContent="ASCII 0–127"}
 function renderUnits(){const gsel=$("group");gsel.replaceChildren();for(const [id,title] of [...groups.map(g=>[g.id,labelGroup(g)]),["radix",t()[6]],["ascii",t()[7]],["currency",groupText("currency",tr("通貨","Currency"))]]){const option=document.createElement("option");option.value=id;option.textContent=title;gsel.append(option)}gsel.value=group;$("fields").replaceChildren();if(group==="radix")fillRadix();else if(group==="ascii")fillAscii();else if(group==="currency")fillCurrency();else fillPhysical(groups.find(g=>g.id===group)||groups[0])}
 $("group").onchange=()=>{group=$("group").value;unitSource=0;unitValue="1";renderUnits()};
-function localize(){document.documentElement.lang=lang;$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",locale()==="ja"?"数式：左右スワイプでカーソル移動":"Expression: swipe left or right to move cursor");$("mute").textContent=muted?"🔇":"🔊";$("mute").title=muted?(locale()==="ja"?"読み上げをオン":"Enable speech"):(locale()==="ja"?"読み上げをオフ":"Mute speech");$("mute").setAttribute("aria-label",$("mute").title);$("mute").setAttribute("aria-pressed",String(!muted));$("about-button").setAttribute("aria-label",locale()==="ja"?"EsCalcについて":"About EsCalc");$("about-close").setAttribute("aria-label",locale()==="ja"?"閉じる":"Close");$("compact-open").textContent=locale()==="ja"?"小窓で開く":"Open compact window";$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
+function localize(){document.documentElement.lang=lang;$("calc-tab").textContent=t()[0];$("units-tab").textContent=t()[1];const tabs=tabTranslations[locale()]||tabTranslations.en;["bike-tab","apparel-tab","animals-tab"].forEach((id,i)=>$(id).textContent=tabs[i]);$("history-label").textContent=t()[2];expr.setAttribute("aria-label",locale()==="ja"?"数式：左右スワイプでカーソル移動":"Expression: swipe left or right to move cursor");$("mute").textContent=muted?"🔇":"🔊";$("mute").title=muted?(locale()==="ja"?"読み上げをオン":"Enable speech"):(locale()==="ja"?"読み上げをオフ":"Mute speech");$("mute").setAttribute("aria-label",$("mute").title);$("mute").setAttribute("aria-pressed",String(!muted));$("about-button").setAttribute("aria-label",locale()==="ja"?"EsCalcについて":"About EsCalc");$("about-close").setAttribute("aria-label",locale()==="ja"?"閉じる":"Close");$("compact-open").textContent=locale()==="ja"?"電卓サイズの小窓で開く":"Open calculator-sized window";$("unit-hint").textContent=t()[5];document.querySelector('[data-key="."]').textContent=fmt(".");if(mode==="units")renderUnits();else if(mode==="bike")renderBike();else if(mode==="apparel")renderApparel();else if(mode==="animals")renderAnimals();render()}
 $("about-button").onclick=()=>{$("compact-status").textContent="";$("about").showModal()};$("compact-open").onclick=openCompact;
 fitDesktop();
 localize();

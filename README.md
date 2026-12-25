@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.10
+
+Restore the 390 × 780 phone aspect ratio at every desktop width. The compact popup requests exactly the calculator's current displayed dimensions, with no exterior layout margin; browser minimum window sizes and chrome remain outside the application's control. The existing browser or installed PWA window is not forcibly resized.
+
 ## v0.2.9
 
 PC windows up to 640 CSS pixels wide now fill the entire content area with the calculator, without exterior margins. Wide windows retain the centered phone layout. About EsCalc offers a compact popup window sized to the available desktop height when the browser permits it. Browser chrome and OS window restrictions still apply.
