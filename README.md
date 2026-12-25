@@ -22,3 +22,6 @@ Portrait keypad rows are 55 CSS pixels, matching the 55dp Android key height; nu
 
 ## v0.2.5
 Updated web launcher icons (192 and 512 px PNG) with a large WEB label; installed app name remains EsCalc. Also fixes localized decimal separators in history expressions with multiple decimal numbers.
+
+## v0.2.6
+Launcher icon WEB label moved below the calculator keys.
