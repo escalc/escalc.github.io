@@ -19,3 +19,6 @@ Matches the Android three independent panels: scrollable history with two-line e
 
 ## Compact layout (v0.2.4)
 Portrait keypad rows are 55 CSS pixels, matching the 55dp Android key height; numeric panel is reduced to 78px (68px in compact viewports). Tap EsCalc ⓘ to see the version and GitHub link. The speaker button toggles spoken output; update notifications are transient and do not take layout space. Landscape retains flexible key heights. The green history panel flexes with the available viewport and becomes independently scrollable, preserving the keypad height. Extremely short portrait viewports may still need page scrolling to preserve key size.
+
+## v0.2.5
+Updated web launcher icons (192 and 512 px PNG) with a large WEB label; installed app name remains EsCalc. Also fixes localized decimal separators in history expressions with multiple decimal numbers.
