@@ -29,6 +29,10 @@ Launcher icon WEB label moved below the calculator keys.
 ## v0.2.7
 Full-bleed mint launcher art with a separate maskable Android icon. WEB stays below the keys. Previously installed icons may require reinstalling their shortcut.
 
+## v0.2.13
+
+Only a real script-opened popup shows Fit width. Installed standalone PWA windows and regular tabs with a stale compact URL return to the normal Compact button. Direct width-fit clicks show success or the existing browser-restriction notice rather than doing nothing silently.
+
 ## v0.2.12
 
 Replace the redundant top-bar BIN/HEX shortcut with a clearly labeled desktop compact-window button. In compact mode it requests a width fit directly. Mobile hides the shortcut. BIN/DEC/HEX and ASCII converters remain in Units.
